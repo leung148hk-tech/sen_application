@@ -64,3 +64,22 @@ button:active:not(:disabled), [role="button"]:active:not([aria-disabled="true"])
   [data-sen-drop-zone].sen-drop-placed, .sen-success-flash { animation: none; }
   #asdFifteenCatalogueHost *, #asdFifteenCatalogueHost *::before, #asdFifteenCatalogueHost *::after { animation: none !important; transition: none !important; }
 }
+
+/* Mobile touch pass: large, calm controls for iPad and phone use. */
+@media (max-width: 640px) {
+  button, [role="button"], input, select, textarea { min-height: 52px; }
+  .top-actions { gap: 10px; }
+  .top-actions .icon-button { min-width: 52px; min-height: 52px; }
+  .game-card, .pathway-card, .support-card, .activity-card { min-height: 118px; }
+  .answer-card, .spld-answer, .sequence-card, .memory-card,
+  .asd-choice, .focus-choice, .graded-direction, .graded-rule-card,
+  .sli-piece, .sli-portal-item { min-height: 68px; padding: 16px 14px; }
+  .game-grid, .answer-grid, .spld-choice-grid, .sequence-options, .memory-board { gap: 14px; }
+}
+
+@media (max-width: 420px) {
+  .main-shell, .page-shell { padding-inline: 12px; }
+  .topbar h1 { font-size: 25px; }
+  .top-actions { display: grid; grid-template-columns: 1fr repeat(3, 52px); }
+  .date-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
