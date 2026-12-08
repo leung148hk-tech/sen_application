@@ -1,9 +1,12 @@
 import { spawn } from 'node:child_process';
 import { writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 const port = 9362;
-const baseUrl = 'file:///home/ubuntu/sen_application/index.html';
-const reportPath = '/home/ubuntu/sen_application/id-sensory-labs-audit.json';
+const repoRoot = process.cwd();
+const baseUrl = pathToFileURL(resolve(repoRoot, 'index.html')).href;
+const reportPath = process.env.SEN_AUDIT_REPORT || '/tmp/id-sensory-labs-audit.json';
 const stages = ['lower', 'upper', 'junior', 'senior'];
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const chrome = spawn('chromium', ['--headless', '--no-sandbox', '--disable-gpu', '--allow-file-access-from-files', `--remote-debugging-port=${port}`, '--user-data-dir=/tmp/id-sensory-labs-audit', 'about:blank'], { stdio: 'ignore' });

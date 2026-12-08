@@ -1,9 +1,12 @@
 import { spawn } from 'node:child_process';
 import { writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 const port = 9481;
-const reportPath = '/home/ubuntu/sen_application/ID_RUNTIME_DUPLICITY_AUDIT_20260824.json';
-const url = 'file:///home/ubuntu/sen_application/index.html?idRuntimeDuplicateAudit=20260824';
+const repoRoot = process.cwd();
+const reportPath = process.env.SEN_AUDIT_REPORT || '/tmp/id-runtime-duplicity-audit.json';
+const url = `${pathToFileURL(resolve(repoRoot, 'index.html')).href}?idRuntimeDuplicateAudit=20261208`;
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const chrome = spawn('chromium', ['--headless', '--no-sandbox', '--disable-gpu', '--allow-file-access-from-files', `--remote-debugging-port=${port}`, '--user-data-dir=/tmp/id-runtime-duplicate-audit', 'about:blank'], { stdio: 'ignore' });
 
