@@ -13,7 +13,7 @@
       hint: `${hintPrefix}；這一題可選「${answer}」。`
     }))
   });
-  const makeSituations = (id, icon, title, focus, description, rounds) => ({ id, icon, title, focus, description, interaction: id === 'dailyCategory' ? 'category-match' : (id === 'emotionFace' || id === 'emotionCards') ? 'emotion-match' : id === 'recycle' ? 'recycle-match' : id === 'socialDistance' ? 'social-match' : id === 'emotionWeather' ? 'weather-match' : 'situation', rounds });
+  const makeSituations = (id, icon, title, focus, description, rounds) => ({ id, icon, title, focus, description, interaction: id === 'dailyCategory' ? 'category-match' : (id === 'emotionFace' || id === 'emotionCards') ? 'emotion-match' : id === 'recycle' ? 'recycle-match' : (id === 'socialDistance' || id === 'personalSpace') ? 'social-match' : id === 'emotionWeather' ? 'weather-match' : 'situation', rounds });
 
   const lower = [
     makeActivity('shapeHouse', '🏠', '顏色形狀配對屋', '顏色與形狀', '把看見的物件放到相同的顏色或形狀位置', ['紅色圓形', '藍色方形', '黃色三角形', '綠色星形', '紅色方形', '藍色圓形', '黃色星形', '綠色三角形'], ['紅色圓形', '藍色方形', '黃色三角形', '綠色星形', '紅色方形', '藍色圓形', '黃色星形', '綠色三角形'], '先找相同顏色和形狀'),
@@ -140,7 +140,16 @@
     makeActivity('clock', '🕗', '時鐘大冒險', '作息時間', '把日常活動配對到合適時間', ['早上 8 時', '中午 12 時', '下午 4 時', '晚上 8 時', '早上 7 時', '下午 1 時', '晚上 9 時', '早上 9 時'], ['昨天', '明年', '不用看時間'], '看短針和長針，再想日常作息'),
     makeActivity('signs', '🪧', '社區安全標誌認一認', '圖示閱讀', '看常用圖示，選出它提醒我們的事', ['安全出口', '洗手間', '禁止飲食', '小心滑倒', '升降機', '港鐵入口', '急救箱', '斑馬線'], ['不用理會', '隨便跑', '不看圖示'], '圖示是給我們看的安全提示'),
     makeActivity('washHands', '🧼', '洗手七步驟迷宮', '洗手程序', '每次選洗手的下一個清楚步驟', ['弄濕雙手', '搓梘液', '搓手心', '搓手背', '沖乾淨', '抹乾手', '關水龍頭', '收好毛巾'], ['跳過洗手', '只做最後一步', '馬上吃東西'], '完成一步，再看下一步'),
-    makeActivity('personalSpace', '↔️', '社交小劇場', '個人空間', '看見不同關係，選一個尊重界線的做法', ['保持一隻手距離', '先問可不可以', '揮手問候', '站在旁邊等候', '不碰別人身體', '慢慢退後一步', '請老師幫忙', '說「我想要空間」'], ['貼得很近', '搶走物品', '大聲命令'], '先看對方表情和距離'),
+    makeSituations('personalSpace', '↔️', '社交小劇場', '個人空間', '先看人物距離和情境，再選一個尊重界線的做法', [
+      { scene:'🧍   🧍  兩位同學面對面說話。', prompt:'站在哪裏會令大家較舒服？', answer:'保持一隻手距離', choices:['保持一隻手距離','貼得很近','突然碰對方','推開對方'], hint:'說話時留一隻手距離，大家會較舒服。' },
+      { scene:'🧸 同學正在玩玩具，我也想加入。', prompt:'加入前可以怎樣做？', answer:'先問可不可以加入', choices:['先問可不可以加入','直接搶走遊戲用品','推到最前面','大聲命令別人'], hint:'想加入遊戲，可以先有禮貌地問。' },
+      { scene:'🚪 我想經過正在排隊的同學。', prompt:'哪一個做法較尊重別人？', answer:'站在旁邊等候', choices:['站在旁邊等候','貼住前面的人','推到最前面','大聲叫對方名字'], hint:'排隊時站在自己的位置，耐心等候。' },
+      { scene:'👋 我在走廊遇到老師。', prompt:'怎樣可以有禮貌地打招呼？', answer:'揮手或說你好', choices:['揮手或說你好','突然碰老師','大聲尖叫','完全不看人'], hint:'揮手或說你好，都是安全又有禮貌的問候。' },
+      { scene:'🫷 同學站得太近，我覺得不舒服。', prompt:'我可以怎樣表達需要？', answer:'說「我想要空間」', choices:['說「我想要空間」','用力推開對方','忍住不說','大聲命令別人'], hint:'可以用短句說出「我想要空間」，不用推人。' },
+      { scene:'🎒 同學拿着我的物品，我不想被碰。', prompt:'哪一個做法最安全？', answer:'請老師幫忙', choices:['請老師幫忙','拉住陌生人不放','搶回物品','大聲叫喊'], hint:'物品或身體界線不舒服時，可以請可信任的老師幫忙。' },
+      { scene:'🪑 小組活動開始，大家各自坐好。', prompt:'我應該留在哪裏？', answer:'留在自己的位置', choices:['留在自己的位置','直接坐到別人身上','貼得很近','把椅子推倒'], hint:'留在自己的位置，可以讓每個人都有安全空間。' },
+      { scene:'🙋 我想請同學借一件物品。', prompt:'怎樣開始說會較合適？', answer:'先問可不可以', choices:['先問可不可以','直接拿走物品','大聲命令別人','把物品丟掉'], hint:'使用別人的物品前，先問可不可以。' }
+    ]),
     makeSituations('emotionWeather', '🌦️', '情緒氣象站', '情緒調節', '先看生活情境，再找合適的情緒天氣和安全小方法', [
       { scene:'🌤️ 小息時可以和朋友一起玩。', prompt:'這個時候的心情天氣可能是甚麼？', answer:'晴天：開心', choices:['晴天：開心','雷雨：很生氣','大霧：不知怎樣做','暴雨：很傷心'], hint:'有朋友一起玩，心情可能像晴天一樣開心。' },
       { scene:'🌧️ 功課很難，我看不明白。', prompt:'可以先做哪一件安全小事？', answer:'舉手請老師幫忙', choices:['舉手請老師幫忙','把書本丟掉','大聲責罵自己','跑出課室'], hint:'看不明白時，可以舉手請可信任的老師幫忙。' },
