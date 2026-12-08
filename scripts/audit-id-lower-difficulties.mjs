@@ -59,7 +59,7 @@ try {
     await sleep(25);
     await evaluate(client, `document.querySelector('[data-id15-difficulty=\"practice\"]')?.click(); document.querySelector('#id15Start')?.click()`);
     await sleep(35);
-    soundCoverage.push(await evaluate(client, `(() => ({ read: Boolean(document.querySelector('#id15Read')), pressed: document.querySelector('#id15Read')?.getAttribute('aria-pressed') || '', breakButton: Boolean(document.querySelector('#id15Break')), soundButton: Boolean(document.querySelector('#id15Sound')), visuals: document.querySelectorAll('.id15-sound-visual').length }))()`));
+    soundCoverage.push(await evaluate(client, `(() => ({ read: Boolean(document.querySelector('#id15Read')), pressed: document.querySelector('#id15Read')?.getAttribute('aria-pressed') || '', breakButton: Boolean(document.querySelector('#id15Break')), soundButton: Boolean(document.querySelector('#id15Sound')), visuals: document.querySelectorAll('.id15-sound-visual').length, countVisuals: document.querySelectorAll('.id15-count-visual').length }))()`));
     await evaluate(client, 'document.querySelector("#id15Back")?.click()');
     await sleep(25);
   }
@@ -102,16 +102,35 @@ try {
   await sleep(30);
   await evaluate(client, 'document.querySelector("#id15Start")?.click()');
   await sleep(45);
-  const mobileSound = await evaluate(client, `(() => { const buttons = [...document.querySelectorAll('[data-id15-answer], #id15Sound')].map((button) => { const box = button.getBoundingClientRect(); return { width: Math.round(box.width), height: Math.round(box.height) }; }); return { visuals: document.querySelectorAll('.id15-sound-visual').length, soundButton: Boolean(document.querySelector('#id15Sound')), overflow: document.documentElement.scrollWidth > window.innerWidth, narrow: buttons.filter((button) => button.width < 40 || button.height < 40) }; })()`);
+  const mobileSound = await evaluate(client, `(() => { const buttons = [...document.querySelectorAll('[data-id15-answer], #id15Sound')].map((button) => { const box = button.getBoundingClientRect(); return { width: Math.round(box.width), height: Math.round(box.height) }; }); return { visuals: document.querySelectorAll('.id15-sound-visual').length, countVisuals: document.querySelectorAll('.id15-count-visual').length, soundButton: Boolean(document.querySelector('#id15Sound')), overflow: document.documentElement.scrollWidth > window.innerWidth, narrow: buttons.filter((button) => button.width < 40 || button.height < 40) }; })()`);
+  await evaluate(client, 'document.querySelector("#id15Back")?.click()');
+  await sleep(30);
+  const mobilePerformance = [];
+  for (let index = 0; index < 27; index += 1) {
+    const openStarted = Date.now();
+    await evaluate(client, `document.querySelectorAll('[data-id15-activity]')[${index}]?.click()`);
+    await sleep(25);
+    const openMs = Date.now() - openStarted;
+    const startStarted = Date.now();
+    await evaluate(client, `document.querySelector('[data-id15-difficulty=\"practice\"]')?.click(); document.querySelector('#id15Start')?.click()`);
+    await sleep(35);
+    const startMs = Date.now() - startStarted;
+    const metrics = await evaluate(client, `(() => { const controls = [...document.querySelectorAll('[data-id15-answer], #id15Read, #id15Hint, #id15Break, #id15Back')].map((button) => { const box = button.getBoundingClientRect(); return { width: Math.round(box.width), height: Math.round(box.height) }; }); return { overflow: document.documentElement.scrollWidth > innerWidth, narrow: controls.filter((button) => button.width < 40 || button.height < 40).length, controls: controls.length }; })()`);
+    mobilePerformance.push({ index, openMs, startMs, ...metrics });
+    await evaluate(client, 'document.querySelector("#id15Back")?.click()');
+    await sleep(20);
+  }
   await client.call('Emulation.clearDeviceMetricsOverride', {});
-  const result = { api, menu, difficultyButtons, levels, oneStep, visualTrack, soundCoverage: { total: soundCoverage.length, missingRead: soundCoverage.filter((item) => !item.read).length, invalidToggle: soundCoverage.filter((item) => !['true', 'false'].includes(item.pressed)).length, missingBreak: soundCoverage.filter((item) => !item.breakButton).length, soundFind: soundCoverage[3] }, mobile, mobileShape, mobileOneStep, mobileTrack, mobileSound, failureCount: 0, failures: [] };
+  const result = { api, menu, difficultyButtons, levels, oneStep, visualTrack, soundCoverage: { total: soundCoverage.length, missingRead: soundCoverage.filter((item) => !item.read).length, invalidToggle: soundCoverage.filter((item) => !['true', 'false'].includes(item.pressed)).length, missingBreak: soundCoverage.filter((item) => !item.breakButton).length, soundFind: soundCoverage[3], count123: soundCoverage[4] }, mobile, mobileShape, mobileOneStep, mobileTrack, mobileSound, mobilePerformance, failureCount: 0, failures: [] };
   if (api.count !== 27 || !api.allEight || !api.allLevels || !api.shapeMatch || !api.oneStepMatch || !api.visualTrackMatch) result.failures.push('API 未完整提供初小 27 項、每項 8 題或三種難度。');
   if (menu.cards !== 27 || !menu.difficultyOnMenu) result.failures.push('初小目錄未顯示 27 張活動卡或三種難度提示。');
   if (difficultyButtons.length !== 3 || difficultyButtons.map((button) => button.id).join(',') !== 'guided,practice,independent') result.failures.push('準備頁三種難度按鈕不完整。');
   if (levels.guided.choices !== 2 || levels.practice.choices !== 3 || levels.independent.choices !== 4 || levels.guided.shapeVisuals !== 3 || levels.practice.shapeVisuals !== 4 || levels.independent.shapeVisuals !== 5 || !levels.guided.hint || !levels.practice.hint || levels.independent.hint || Object.values(levels).some((level) => !level.note)) result.failures.push('三種難度的選項數量、提示或難度標記不符合設定。');
   if (oneStep.choices !== 4 || oneStep.stepVisuals !== 5 || !oneStep.status.includes('一件事')) result.failures.push('一步指令小助手未提供完整圖示目標、選項或低文字提示。');
   if (visualTrack.choices !== 4 || visualTrack.trackVisuals !== 5 || !visualTrack.status.includes('眼睛')) result.failures.push('眼睛看哪裡未提供完整圖示目標、選項或視覺追蹤提示。');
+  if (soundCoverage[4]?.countVisuals !== 4) result.failures.push('物品點數 1-2-3 未提供目標及數量選項圖像。');
   if (mobileSound.visuals !== 5 || !mobileSound.soundButton) result.failures.push('375px 聽音尋物未提供完整圖示、再聽一次控制或觸控尺寸。');
+  if (mobilePerformance.length !== 27 || mobilePerformance.some((item) => item.overflow || item.narrow || item.openMs > 1000 || item.startMs > 1000)) result.failures.push('初小 27 項活動手機載入或渲染有溢出、過小控制或超過 1 秒的活動反應。');
   if (soundCoverage.length !== 27 || soundCoverage.some((item) => !item.read || !['true', 'false'].includes(item.pressed) || !item.breakButton) || !soundCoverage[3]?.soundButton || soundCoverage[3]?.visuals !== 4) result.failures.push('初小 ID 聲音輔助活動的朗讀、休息或聽音專用控制覆蓋不完整。');
   if (mobile.overflow || mobile.narrow.length || mobileShape.overflow || mobileShape.narrow.length || mobileOneStep.overflow || mobileOneStep.narrow.length || mobileTrack.overflow || mobileTrack.narrow.length || mobileSound.overflow || mobileSound.narrow.length) result.failures.push('375px 手機視覺化活動有橫向溢出或過小答案按鈕。');
   result.failureCount = result.failures.length;
