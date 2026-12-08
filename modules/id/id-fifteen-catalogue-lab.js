@@ -13,10 +13,19 @@
       hint: `${hintPrefix}；這一題可選「${answer}」。`
     }))
   });
-  const makeSituations = (id, icon, title, focus, description, rounds) => ({ id, icon, title, focus, description, interaction: id === 'dailyCategory' ? 'category-match' : (id === 'emotionFace' || id === 'emotionCards') ? 'emotion-match' : id === 'recycle' ? 'recycle-match' : (id === 'socialDistance' || id === 'personalSpace') ? 'social-match' : id === 'emotionWeather' ? 'weather-match' : id === 'twoStep' ? 'two-step' : id === 'schedule' ? 'schedule-match' : id === 'community' ? 'community-match' : id === 'focusFind' ? 'focus-match' : id === 'transport' ? 'transport-match' : id === 'budget' ? 'budget-match' : id === 'greeting' ? 'social-match' : id === 'restaurant' ? 'restaurant-match' : id === 'healthyPlate' ? 'plate-match' : id === 'coins' ? 'coin-match' : id === 'emergencyCall' ? 'emergency-match' : 'situation', rounds });
+  const makeSituations = (id, icon, title, focus, description, rounds) => ({ id, icon, title, focus, description, interaction: id === 'shapeHouse' ? 'shape-match' : id === 'dailyCategory' ? 'category-match' : (id === 'emotionFace' || id === 'emotionCards') ? 'emotion-match' : id === 'recycle' ? 'recycle-match' : (id === 'socialDistance' || id === 'personalSpace') ? 'social-match' : id === 'emotionWeather' ? 'weather-match' : id === 'twoStep' ? 'two-step' : id === 'schedule' ? 'schedule-match' : id === 'community' ? 'community-match' : id === 'focusFind' ? 'focus-match' : id === 'transport' ? 'transport-match' : id === 'budget' ? 'budget-match' : id === 'greeting' ? 'social-match' : id === 'restaurant' ? 'restaurant-match' : id === 'healthyPlate' ? 'plate-match' : id === 'coins' ? 'coin-match' : id === 'emergencyCall' ? 'emergency-match' : 'situation', rounds });
 
   const lower = [
-    makeActivity('shapeHouse', '🏠', '顏色形狀配對屋', '顏色與形狀', '把看見的物件放到相同的顏色或形狀位置', ['紅色圓形', '藍色方形', '黃色三角形', '綠色星形', '紅色方形', '藍色圓形', '黃色星形', '綠色三角形'], ['紅色圓形', '藍色方形', '黃色三角形', '綠色星形', '紅色方形', '藍色圓形', '黃色星形', '綠色三角形'], '先找相同顏色和形狀'),
+    makeSituations('shapeHouse', '🏠', '顏色形狀配對屋', '顏色與形狀尋寶', '幫小屋找回正確的形狀寶石：先看顏色，再看形狀', [
+      { scene:'🏠 門口亮起　🔴', prompt:'紅色圓形寶石應放在哪個房間？', answer:'紅色圓形', choices:['紅色圓形','紅色方形','藍色圓形','黃色三角形'], hint:'先找紅色，再找圓形；兩個線索都要相同。' },
+      { scene:'🏠 藍色房間缺了一塊　🟦', prompt:'哪一塊寶石可以放入？', answer:'藍色方形', choices:['藍色方形','藍色圓形','紅色方形','綠色星形'], hint:'藍色房間要找藍色；方形邊邊直直的。' },
+      { scene:'🏠 三角旗飄動　🟡', prompt:'找出黃色三角形寶石。', answer:'黃色三角形', choices:['黃色三角形','黃色星形','綠色三角形','紅色圓形'], hint:'黃色加三角形，像小旗子一樣有三個角。' },
+      { scene:'🏠 星星房要開門　🟢', prompt:'哪一塊是綠色星形？', answer:'綠色星形', choices:['綠色星形','綠色三角形','藍色方形','紅色方形'], hint:'先找綠色，再看有尖尖星角的形狀。' },
+      { scene:'🏠 紅色房間傳來咚咚聲　🟥', prompt:'哪一塊是紅色方形？', answer:'紅色方形', choices:['紅色方形','紅色圓形','藍色方形','黃色星形'], hint:'紅色房間加上四條直邊，就是紅色方形。' },
+      { scene:'🏠 圓形窗戶閃閃發光　🔵', prompt:'找出藍色圓形。', answer:'藍色圓形', choices:['藍色圓形','藍色方形','紅色圓形','綠色三角形'], hint:'圓形沒有尖角；再確認顏色是藍色。' },
+      { scene:'🏠 星星寶箱打不開　🟡', prompt:'哪一塊是黃色星形？', answer:'黃色星形', choices:['黃色星形','黃色三角形','綠色星形','紅色方形'], hint:'黃色加上尖尖的星形，才是寶箱鑰匙。' },
+      { scene:'🏠 綠色小路需要三角路牌　🟢', prompt:'找出綠色三角形。', answer:'綠色三角形', choices:['綠色三角形','綠色星形','黃色三角形','藍色圓形'], hint:'最後先找綠色，再數一數三個角。' }
+    ]),
     makeActivity('oneStep', '☝️', '一步指令小助手', '單一步驟指令', '聽到或看見一個指令後，只做這一件事', ['點擊杯子', '指向牙刷', '找出鞋子', '按一下書本', '選雨傘', '找小手', '按門鈴', '選巴士'], ['同時按三樣', '不用看指令', '隨便點'], '一次只做一件事'),
     makeActivity('visualTrack', '🐤', '眼睛看哪裡', '視覺追蹤', '跟著畫面上的小動物或物件慢慢看', ['看小鳥', '看小狗', '看氣球', '看小魚', '看汽車', '看蝴蝶', '看星星', '看小貓'], ['看畫面外', '閉上眼睛', '按很多次'], '先把眼睛放在目標上'),
     makeActivity('soundFind', '🔊', '聽音尋物樂園', '聽覺與圖像連結', '聽到生活聲音後，找出相應的圖卡', ['狗狗', '巴士', '電話', '雨聲', '門鈴', '貓咪', '救護車', '流水聲'], ['鉛筆', '椅子', '雲朵'], '可以再聽一次，再看圖卡'),
