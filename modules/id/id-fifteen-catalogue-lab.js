@@ -13,7 +13,7 @@
       hint: `${hintPrefix}；這一題可選「${answer}」。`
     }))
   });
-  const makeSituations = (id, icon, title, focus, description, rounds) => ({ id, icon, title, focus, description, interaction: id === 'dailyCategory' ? 'category-match' : id === 'emotionFace' ? 'emotion-match' : 'situation', rounds });
+  const makeSituations = (id, icon, title, focus, description, rounds) => ({ id, icon, title, focus, description, interaction: id === 'dailyCategory' ? 'category-match' : (id === 'emotionFace' || id === 'emotionCards') ? 'emotion-match' : 'situation', rounds });
 
   const lower = [
     makeActivity('shapeHouse', '🏠', '顏色形狀配對屋', '顏色與形狀', '把看見的物件放到相同的顏色或形狀位置', ['紅色圓形', '藍色方形', '黃色三角形', '綠色星形', '紅色方形', '藍色圓形', '黃色星形', '綠色三角形'], ['紅色圓形', '藍色方形', '黃色三角形', '綠色星形', '紅色方形', '藍色圓形', '黃色星形', '綠色三角形'], '先找相同顏色和形狀'),
@@ -163,6 +163,16 @@
   ];
 
   const junior = [
+    makeSituations('emotionCards', '🎭', '情緒圖卡配對', '情緒辨識與調節', '看生活情境和表情，選出感受，再找一個安全的小方法', [
+      { scene:'📚 功課突然變得很難', prompt:'小明皺眉，想停一停，他可能感到甚麼？', answer:'緊張', choices:['緊張','興奮','平靜'], hint:'覺得困難和想停一停時，可能有點緊張。' },
+      { scene:'🤝 同學願意一起玩', prompt:'小華笑着和同學拍手，他可能感到甚麼？', answer:'開心', choices:['開心','害怕','生氣'], hint:'有人陪伴和一起玩，可能令人開心。' },
+      { scene:'🚌 找不到下車的車站', prompt:'小文四處張望，心跳很快，他可能感到甚麼？', answer:'害怕', choices:['害怕','自豪','放鬆'], hint:'找不到方向時，可能會害怕，可以找職員。' },
+      { scene:'🏃 完成一項很難的任務', prompt:'小樂舉起手說「我做到喇」，他可能感到甚麼？', answer:'自豪', choices:['自豪','傷心','緊張'], hint:'完成努力的任務後，可以為自己感到自豪。' },
+      { scene:'🗣️ 老師準備叫小晴分享', prompt:'小晴不停深呼吸和看筆記，她可能感到甚麼？', answer:'緊張', choices:['緊張','平靜','開心'], hint:'準備在別人面前說話時，可能會緊張。' },
+      { scene:'🌳 安靜地坐在樹下', prompt:'小文肩膀放鬆，慢慢呼吸，他可能感到甚麼？', answer:'平靜', choices:['平靜','生氣','興奮'], hint:'身體放鬆和慢慢呼吸，通常是平靜。' },
+      { scene:'🧩 拼圖被弄散了', prompt:'小美握緊拳頭，覺得很不公平，她可能感到甚麼？', answer:'生氣', choices:['生氣','放鬆','自豪'], hint:'覺得不公平和握緊拳頭，可能是在生氣。' },
+      { scene:'🤗 老師說可以一起慢慢做', prompt:'小強聽到老師陪伴後鬆一口氣，他可能感到甚麼？', answer:'被安慰', choices:['被安慰','被責罵','生氣'], hint:'有人願意陪伴和幫忙，可能感到被安慰。' }
+    ]),
     makeActivity('transport', '🚌', '巴士地鐵搭乘指南', '社區移動', '看目的地和圖示，選安全的搭車下一步', ['看路線圖', '排隊等候', '拍八達通', '讓人先下車', '找正確月台', '看車號', '按下車鐘', '找職員'], ['衝進車門', '跟陌生人走', '不看方向'], '先看目的地和路線，再慢慢做'),
     makeActivity('budget', '💰', '零用錢預算管家', '必需與想要', '看有限零用錢，選一個較穩妥的安排', ['先留車費', '先留午餐費', '留少量儲蓄', '比較價錢', '記下花費', '等一天再決定', '只買需要的', '請成人一起看'], ['用光所有錢', '借陌生人錢', '不看價錢'], '先分開需要和想要'),
     makeActivity('restaurant', '🍽️', '餐廳點餐與禮儀', '點餐與禮貌', '在餐廳選一個清楚、安全和禮貌的做法', ['先看餐牌', '說「唔該」', '慢慢點餐', '坐好等候', '核對價錢', '小聲說話', '收好餐具', '說「多謝」'], ['大聲叫喊', '搶別人食物', '不付款'], '每次做一個禮貌小步驟'),
