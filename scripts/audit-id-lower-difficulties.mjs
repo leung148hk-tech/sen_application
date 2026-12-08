@@ -59,7 +59,7 @@ try {
   await sleep(30);
   await evaluate(client, 'document.querySelector("#id15Start")?.click()');
   await sleep(45);
-  const categoryActivity = await evaluate(client, `(() => ({ interaction: 'category-match', choices: document.querySelectorAll('[data-id15-answer]').length, categoryVisuals: document.querySelectorAll('.id15-category-visual').length, itemVisuals: document.querySelectorAll('.id15-item-visual').length, emotionVisuals: document.querySelectorAll('.id15-emotion-visual').length, bodyVisuals: document.querySelectorAll('.id15-body-visual').length, status: document.querySelector('#id15Status')?.textContent || '' }))()`);
+  const categoryActivity = await evaluate(client, `(() => ({ interaction: 'category-match', choices: document.querySelectorAll('[data-id15-answer]').length, categoryVisuals: document.querySelectorAll('.id15-category-visual').length, tidyVisuals: document.querySelectorAll('.id15-tidy-visual').length, itemVisuals: document.querySelectorAll('.id15-item-visual').length, emotionVisuals: document.querySelectorAll('.id15-emotion-visual').length, bodyVisuals: document.querySelectorAll('.id15-body-visual').length, status: document.querySelector('#id15Status')?.textContent || '' }))()`);
   await evaluate(client, 'document.querySelector("#id15Back")?.click()');
   await sleep(30);
   await evaluate(client, 'document.querySelectorAll("[data-id15-activity]")[6]?.click()');
@@ -96,6 +96,17 @@ try {
   await evaluate(client, 'document.querySelector("#id15Start")?.click()');
   await sleep(45);
   const traceActivity = await evaluate(client, `(() => ({ choices: document.querySelectorAll('[data-id15-answer]').length, traceVisuals: document.querySelectorAll('.id15-trace-visual').length, status: document.querySelector('#id15Status')?.textContent || '' }))()`);
+  await evaluate(client, 'document.querySelector("#id15Back")?.click()');
+  await sleep(30);
+  await evaluate(client, 'document.querySelectorAll("[data-id15-activity]")[15]?.click()');
+  await sleep(30);
+  await evaluate(client, `document.querySelector('[data-id15-difficulty="independent"]')?.click()`);
+  await sleep(30);
+  await evaluate(client, 'document.querySelector("#id15Start")?.click()');
+  await sleep(45);
+  const tidyActivity = await evaluate(client, `(() => ({ choices: document.querySelectorAll('[data-id15-answer]').length, tidyVisuals: document.querySelectorAll('.id15-tidy-visual').length, status: document.querySelector('#id15Status')?.textContent || '' }))()`);
+  await evaluate(client, 'document.querySelector("#id15Back")?.click()');
+  await sleep(30);
   await evaluate(client, 'document.querySelector("#id15Back")?.click()');
   await sleep(30);
   const soundCoverage = [];
@@ -160,13 +171,13 @@ try {
     await evaluate(client, `document.querySelector('[data-id15-difficulty=\"practice\"]')?.click(); document.querySelector('#id15Start')?.click()`);
     await sleep(35);
     const startMs = Date.now() - startStarted;
-    const metrics = await evaluate(client, `(() => { const controls = [...document.querySelectorAll('[data-id15-answer], #id15Read, #id15Hint, #id15Break, #id15Back')].map((button) => { const box = button.getBoundingClientRect(); return { width: Math.round(box.width), height: Math.round(box.height) }; }); return { overflow: document.documentElement.scrollWidth > innerWidth, narrow: controls.filter((button) => button.width < 40 || button.height < 40).length, controls: controls.length, categoryVisuals: document.querySelectorAll('.id15-category-visual').length, itemVisuals: document.querySelectorAll('.id15-item-visual').length, emotionVisuals: document.querySelectorAll('.id15-emotion-visual').length, bodyVisuals: document.querySelectorAll('.id15-body-visual').length, compareVisuals: document.querySelectorAll('.id15-compare-visual').length, traceVisuals: document.querySelectorAll('.id15-trace-visual').length }; })()`);
+    const metrics = await evaluate(client, `(() => { const controls = [...document.querySelectorAll('[data-id15-answer], #id15Read, #id15Hint, #id15Break, #id15Back')].map((button) => { const box = button.getBoundingClientRect(); return { width: Math.round(box.width), height: Math.round(box.height) }; }); return { overflow: document.documentElement.scrollWidth > innerWidth, narrow: controls.filter((button) => button.width < 40 || button.height < 40).length, controls: controls.length, categoryVisuals: document.querySelectorAll('.id15-category-visual').length, tidyVisuals: document.querySelectorAll('.id15-tidy-visual').length, itemVisuals: document.querySelectorAll('.id15-item-visual').length, emotionVisuals: document.querySelectorAll('.id15-emotion-visual').length, bodyVisuals: document.querySelectorAll('.id15-body-visual').length, compareVisuals: document.querySelectorAll('.id15-compare-visual').length, traceVisuals: document.querySelectorAll('.id15-trace-visual').length }; })()`);
     mobilePerformance.push({ index, openMs, startMs, ...metrics });
     await evaluate(client, 'document.querySelector("#id15Back")?.click()');
     await sleep(20);
   }
   await client.call('Emulation.clearDeviceMetricsOverride', {});
-  const result = { api, menu, difficultyButtons, levels, oneStep, visualTrack, categoryActivity, emotionActivity, bodyActivity, compareActivity, traceActivity, soundCoverage: { total: soundCoverage.length, missingRead: soundCoverage.filter((item) => !item.read).length, invalidToggle: soundCoverage.filter((item) => !['true', 'false'].includes(item.pressed)).length, missingBreak: soundCoverage.filter((item) => !item.breakButton).length, soundFind: soundCoverage[3], count123: soundCoverage[4] }, mobile, mobileShape, mobileOneStep, mobileTrack, mobileSound, mobilePerformance, failureCount: 0, failures: [] };
+  const result = { api, menu, difficultyButtons, levels, oneStep, visualTrack, tidyActivity, categoryActivity, emotionActivity, bodyActivity, compareActivity, traceActivity, soundCoverage: { total: soundCoverage.length, missingRead: soundCoverage.filter((item) => !item.read).length, invalidToggle: soundCoverage.filter((item) => !['true', 'false'].includes(item.pressed)).length, missingBreak: soundCoverage.filter((item) => !item.breakButton).length, soundFind: soundCoverage[3], count123: soundCoverage[4] }, mobile, mobileShape, mobileOneStep, mobileTrack, mobileSound, mobilePerformance, failureCount: 0, failures: [] };
   if (api.count !== 27 || !api.allEight || !api.allLevels || !api.shapeMatch || !api.oneStepMatch || !api.visualTrackMatch || !api.soundMatch || !api.situationFields || api.countSituations < 8 || !api.pairingMatch || !api.categoryMatch || !api.emotionMatch || !api.socialMatch || !api.bodyMatch || !api.compareMatch || !api.traceMatch) result.failures.push('API 未完整提供初小 27 項、每項 8 題或三種難度。');
   if (menu.cards !== 27 || !menu.difficultyOnMenu) result.failures.push('初小目錄未顯示 27 張活動卡或三種難度提示。');
   if (difficultyButtons.length !== 3 || difficultyButtons.map((button) => button.id).join(',') !== 'guided,practice,independent') result.failures.push('準備頁三種難度按鈕不完整。');
@@ -178,9 +189,10 @@ try {
   if (bodyActivity.choices !== 4 || bodyActivity.bodyVisuals !== 5 || !bodyActivity.status.includes('身體')) result.failures.push('身體部位大探索未提供完整身體圖像或提示。');
   if (compareActivity.choices !== 4 || compareActivity.compareVisuals !== 5 || !compareActivity.status.includes('比較')) result.failures.push('大小長短比一比未提供完整比較圖像或提示。');
   if (traceActivity.choices !== 4 || traceActivity.traceVisuals !== 5 || !traceActivity.status.includes('箭頭')) result.failures.push('觸控一筆畫未提供完整路線圖像或提示。');
+  if (tidyActivity.choices !== 4 || tidyActivity.tidyVisuals !== 5 || !tidyActivity.status.includes('收納位置')) result.failures.push('玩具物品收拾站未提供物品—位置圖像配對或低文字提示。');
   if (soundCoverage[4]?.countVisuals !== 4) result.failures.push('物品點數 1-2-3 未提供目標及數量選項圖像。');
   if (mobileSound.visuals !== 5 || !mobileSound.soundButton) result.failures.push('375px 聽音尋物未提供完整圖示、再聽一次控制或觸控尺寸。');
-  if (mobilePerformance.length !== 27 || mobilePerformance[5].categoryVisuals !== 4 || mobilePerformance[5].itemVisuals !== 1 || mobilePerformance[6].emotionVisuals !== 4 || mobilePerformance[7].bodyVisuals !== 4 || mobilePerformance[8].compareVisuals !== 4 || mobilePerformance[9].traceVisuals !== 4 || mobilePerformance.some((item) => item.overflow || item.narrow || item.openMs > 1000 || item.startMs > 1000)) result.failures.push('初小 27 項活動手機載入或渲染有溢出、過小控制或超過 1 秒的活動反應。');
+  if (mobilePerformance.length !== 27 || mobilePerformance[5].categoryVisuals !== 4 || mobilePerformance[15].tidyVisuals !== 4 || mobilePerformance[5].itemVisuals !== 1 || mobilePerformance[6].emotionVisuals !== 4 || mobilePerformance[7].bodyVisuals !== 4 || mobilePerformance[8].compareVisuals !== 4 || mobilePerformance[9].traceVisuals !== 4 || mobilePerformance.some((item) => item.overflow || item.narrow || item.openMs > 1000 || item.startMs > 1000)) result.failures.push('初小 27 項活動手機載入或渲染有溢出、過小控制或超過 1 秒的活動反應。');
   if (soundCoverage.length !== 27 || soundCoverage.some((item) => !item.read || !['true', 'false'].includes(item.pressed) || !item.breakButton) || !soundCoverage[3]?.soundButton || soundCoverage[3]?.visuals !== 4) result.failures.push('初小 ID 聲音輔助活動的朗讀、休息或聽音專用控制覆蓋不完整。');
   if (mobile.overflow || mobile.narrow.length || mobileShape.overflow || mobileShape.narrow.length || mobileOneStep.overflow || mobileOneStep.narrow.length || mobileTrack.overflow || mobileTrack.narrow.length || mobileSound.overflow || mobileSound.narrow.length) result.failures.push('375px 手機視覺化活動有橫向溢出或過小答案按鈕。');
   result.failureCount = result.failures.length;
