@@ -13,7 +13,7 @@
       hint: `${hintPrefix}；這一題可選「${answer}」。`
     }))
   });
-  const makeSituations = (id, icon, title, focus, description, rounds) => ({ id, icon, title, focus, description, interaction: id === 'shapeHouse' ? 'shape-match' : id === 'dailyCategory' ? 'category-match' : (id === 'emotionFace' || id === 'emotionCards') ? 'emotion-match' : id === 'recycle' ? 'recycle-match' : (id === 'socialDistance' || id === 'personalSpace') ? 'social-match' : id === 'emotionWeather' ? 'weather-match' : id === 'twoStep' ? 'two-step' : id === 'schedule' ? 'schedule-match' : id === 'community' ? 'community-match' : id === 'focusFind' ? 'focus-match' : id === 'transport' ? 'transport-match' : id === 'budget' ? 'budget-match' : id === 'greeting' ? 'social-match' : id === 'restaurant' ? 'restaurant-match' : id === 'healthyPlate' ? 'plate-match' : id === 'coins' ? 'coin-match' : id === 'emergencyCall' ? 'emergency-match' : 'situation', rounds });
+  const makeSituations = (id, icon, title, focus, description, rounds) => ({ id, icon, title, focus, description, interaction: id === 'shapeHouse' ? 'shape-match' : id === 'oneStep' ? 'one-step' : id === 'dailyCategory' ? 'category-match' : (id === 'emotionFace' || id === 'emotionCards') ? 'emotion-match' : id === 'recycle' ? 'recycle-match' : (id === 'socialDistance' || id === 'personalSpace') ? 'social-match' : id === 'emotionWeather' ? 'weather-match' : id === 'twoStep' ? 'two-step' : id === 'schedule' ? 'schedule-match' : id === 'community' ? 'community-match' : id === 'focusFind' ? 'focus-match' : id === 'transport' ? 'transport-match' : id === 'budget' ? 'budget-match' : id === 'greeting' ? 'social-match' : id === 'restaurant' ? 'restaurant-match' : id === 'healthyPlate' ? 'plate-match' : id === 'coins' ? 'coin-match' : id === 'emergencyCall' ? 'emergency-match' : 'situation', rounds });
 
   const lower = [
     makeSituations('shapeHouse', '🏠', '顏色形狀配對屋', '顏色與形狀尋寶', '幫小屋找回正確的形狀寶石：先看顏色，再看形狀', [
@@ -26,7 +26,16 @@
       { scene:'🏠 星星寶箱打不開　🟡', prompt:'哪一塊是黃色星形？', answer:'黃色星形', choices:['黃色星形','黃色三角形','綠色星形','紅色方形'], hint:'黃色加上尖尖的星形，才是寶箱鑰匙。' },
       { scene:'🏠 綠色小路需要三角路牌　🟢', prompt:'找出綠色三角形。', answer:'綠色三角形', choices:['綠色三角形','綠色星形','黃色三角形','藍色圓形'], hint:'最後先找綠色，再數一數三個角。' }
     ]),
-    makeActivity('oneStep', '☝️', '一步指令小助手', '單一步驟指令', '聽到或看見一個指令後，只做這一件事', ['點擊杯子', '指向牙刷', '找出鞋子', '按一下書本', '選雨傘', '找小手', '按門鈴', '選巴士'], ['同時按三樣', '不用看指令', '隨便點'], '一次只做一件事'),
+    makeSituations('oneStep', '☝️', '一步指令小助手', '單一步驟指令', '看清楚生活情境，每次只完成一個小指令', [
+      { scene:'🥤 小息時間　桌上有水杯和書本', prompt:'老師說：「請點一下水杯。」現在做甚麼？', answer:'點擊杯子', choices:['點擊杯子','按一下書本','找出鞋子','按很多樣物品'], hint:'只做老師說的一件事：找水杯，按一下就停。' },
+      { scene:'🪥 洗手間門口　牙刷圖卡亮起', prompt:'聽到「請指向牙刷」，應該怎樣做？', answer:'指向牙刷', choices:['指向牙刷','選雨傘','找小手','離開位置'], hint:'先找牙刷，再用手指向它；不用同時做其他事。' },
+      { scene:'👟 出門前　鞋櫃旁有幾件物品', prompt:'老師說：「找出鞋子。」第一步做甚麼？', answer:'找出鞋子', choices:['找出鞋子','按門鈴','點擊杯子','把全部物品拿走'], hint:'眼睛找鞋子，找到後只按鞋子。' },
+      { scene:'📘 閱讀角　書本放在桌面', prompt:'聽到「按一下書本」，應該選哪一張？', answer:'按一下書本', choices:['按一下書本','指向牙刷','選雨傘','同時按三樣'], hint:'書本是目標；按一下後停一停。' },
+      { scene:'🌂 放學前　門邊有雨傘', prompt:'老師說：「選雨傘。」現在先做甚麼？', answer:'選雨傘', choices:['選雨傘','找出鞋子','按一下書本','隨便點'], hint:'看清楚雨傘圖卡，只選雨傘。' },
+      { scene:'✋ 身體動作卡　桌上有小手圖示', prompt:'聽到「找小手」，應該找哪個圖示？', answer:'找小手', choices:['找小手','按門鈴','點擊杯子','不用看指令'], hint:'先找小手圖示；一次只找一個目標。' },
+      { scene:'🔔 門口遊戲角　門鈴圖卡在牆上', prompt:'老師說：「按門鈴。」可以怎樣做？', answer:'按門鈴', choices:['按門鈴','指向牙刷','選雨傘','按很多樣物品'], hint:'找到門鈴，按一次就完成這一步。' },
+      { scene:'🚌 社區圖卡桌　巴士停在站牌旁', prompt:'聽到「選巴士」，應該按哪一張？', answer:'選巴士', choices:['選巴士','找小手','按一下書本','不用看指令'], hint:'先聽清楚目標是巴士，再只選巴士。' }
+    ]),
     makeActivity('visualTrack', '🐤', '眼睛看哪裡', '視覺追蹤', '跟著畫面上的小動物或物件慢慢看', ['看小鳥', '看小狗', '看氣球', '看小魚', '看汽車', '看蝴蝶', '看星星', '看小貓'], ['看畫面外', '閉上眼睛', '按很多次'], '先把眼睛放在目標上'),
     makeActivity('soundFind', '🔊', '聽音尋物樂園', '聽覺與圖像連結', '聽到生活聲音後，找出相應的圖卡', ['狗狗', '巴士', '電話', '雨聲', '門鈴', '貓咪', '救護車', '流水聲'], ['鉛筆', '椅子', '雲朵'], '可以再聽一次，再看圖卡'),
     makeSituations('count123', '🍎', '物品點數 1-2-3', '一對一點數', '逐個數物件，再選最後的總數', [
