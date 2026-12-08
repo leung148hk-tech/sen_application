@@ -227,6 +227,12 @@
     return `<span class="spld-spotting-icon" aria-hidden="true">${icons[String(choice)] || '🔤'}</span>`;
   }
 
+  function rhymeVisual(choice) {
+    const starts = { '火':'f', '花':'f', '歌':'g', '高':'g', '馬':'m', '米':'m', '書':'s', '水':'s', '多':'d', '東':'d', '飛':'f', '風':'f', '山':'s', '手':'s', '海':'h', '口':'h' };
+    const start = starts[String(choice)] || '?';
+    return `<span class="spld-rhyme-card" aria-label="聲音家族 ${start}"><i>${start}</i><b>${choice}</b></span>`;
+  }
+
   function displayedAssemblyParts(round) {
     const order = ASSEMBLY_PART_ORDERS[roundIndex] || [0, 1, 2];
     return order.map((index) => round.parts[index]);
@@ -271,7 +277,7 @@
     } else if (active === activities.triple) {
       activityMarkup = `<div class="spld-triple-scene"><span class="spld-triple-picture" aria-label="圖片提示">${round.picture}</span><button type="button" class="spld-triple-listen" id="spldTripleListen">🔊 聽字詞</button><small>${round.meaning}</small></div><p class="spld-lab-prompt">${round.prompt}</p><div class="spld-spotting-choices">${displayedChoices(round).map((choice, index) => `<button type="button" class="spld-spotting-choice" data-choice="${choice}"><span>${index + 1}</span><strong>${choice}</strong></button>`).join('')}</div>`;
     } else if (active === activities.rhyme) {
-      activityMarkup = `<div class="spld-sound-scene"><span>🎧</span><strong>聽一聽：「${round.listen}」</strong><button type="button" id="spldRhymeListen">🔊 再聽一次</button><small>${round.meaning}</small></div><p class="spld-lab-prompt">${round.prompt}</p><div class="spld-spotting-choices">${displayedChoices(round).map((choice, index) => `<button type="button" class="spld-spotting-choice" data-choice="${choice}"><span>${index + 1}</span><strong>${choice}</strong></button>`).join('')}</div>`;
+      activityMarkup = `<div class="spld-sound-scene"><span>🎧</span><strong>聽一聽：「${round.listen}」</strong><button type="button" id="spldRhymeListen">🔊 再聽一次</button><small>${round.meaning}</small><em class="spld-rhyme-clue">先聽開頭聲音，再看字形；圖卡只作提示</em></div><p class="spld-lab-prompt">${round.prompt}</p><div class="spld-spotting-choices">${displayedChoices(round).map((choice, index) => `<button type="button" class="spld-spotting-choice spld-rhyme-choice" data-choice="${choice}"><span>${index + 1}</span>${rhymeVisual(choice)}</button>`).join('')}</div>`;
     } else if (active === activities.radical) {
       activityMarkup = `<div class="spld-radical-target"><span>${round.picture}</span><strong>${round.character}</strong><small>${round.meaning}</small></div><p class="spld-lab-prompt">${round.prompt}</p><div class="spld-radical-baskets">${displayedChoices(round).map((choice) => `<button type="button" class="spld-radical-basket" data-choice="${choice}"><span>${radicalBaskets[choice][0]}</span><strong>${choice}</strong><small>${radicalBaskets[choice][1]}籃子</small></button>`).join('')}</div>`;
     } else {
@@ -353,8 +359,9 @@
     } else {
       result.retries += 1;
       button.classList.add('wrong');
-      feedback('先看看意思提示和字的左邊部件，再試一次。', 'try');
-      speak('先看看意思提示和字的左邊部件，再試一次。');
+      const retryHint = active === activities.rhyme ? '先再聽一次開頭聲音，再看看聲音家族圖卡。' : '先看看意思提示和字的左邊部件，再試一次。';
+      feedback(retryHint, 'try');
+      speak(retryHint);
       setTimeout(() => button.classList.remove('wrong'), 650);
     }
   }
@@ -458,7 +465,7 @@
 
   injectStyles();
   const advancedStyle = document.createElement('style');
-  advancedStyle.textContent = `.spld-sound-scene,.spld-triple-scene{display:flex;flex-direction:column;align-items:center;gap:9px;border-radius:17px;background:#fff;padding:19px;text-align:center}.spld-sound-scene>span{font-size:42px}.spld-sound-scene strong{font-size:23px;color:#3c3261}.spld-sound-scene button,.spld-triple-listen{border:0;border-radius:11px;background:#4f9f91;color:#fff;padding:10px 14px;font-weight:850;cursor:pointer}.spld-sound-scene small,.spld-triple-scene small{padding:5px 9px;border-radius:99px;background:#edf8f5;color:#3e685f}.spld-triple-picture{font-size:64px;line-height:1}.spld-triple-listen{background:#b06694}.spld-stroke-target{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:#fff;box-shadow:0 5px 14px rgba(78,54,147,.08)}.spld-stroke-target span{font-weight:750;color:#6d6385}.spld-stroke-target strong{font-size:42px;color:#3279a3}.spld-stroke-target small{margin-left:auto;color:#5d7c94}.spld-stroke-slots{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:17px 0}.spld-stroke-slot{width:92px;min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px dashed #8bbfd6;border-radius:14px;background:#fff;color:#4a7890}.spld-stroke-slot b{font-size:12px}.spld-stroke-slot strong{font-size:24px}.spld-stroke-slot.filled{border-style:solid;background:#edf9fe}.spld-stroke-options{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}.spld-stroke-option{min-width:76px;min-height:52px;border:2px solid #a9d1e2;border-radius:12px;background:#fff;color:#2f7799;font-size:17px;font-weight:850;cursor:pointer}.spld-stroke-option.used{opacity:.42}@media (max-width:620px){.spld-stroke-slot{width:68px;min-height:67px}.spld-stroke-option{min-width:64px}.spld-sound-scene strong{font-size:20px}}`;
+  advancedStyle.textContent = `.spld-sound-scene,.spld-triple-scene{display:flex;flex-direction:column;align-items:center;gap:9px;border-radius:17px;background:#fff;padding:19px;text-align:center}.spld-sound-scene>span{font-size:42px}.spld-sound-scene strong{font-size:23px;color:#3c3261}.spld-sound-scene button,.spld-triple-listen{border:0;border-radius:11px;background:#4f9f91;color:#fff;padding:10px 14px;font-weight:850;cursor:pointer}.spld-sound-scene small,.spld-triple-scene small{padding:5px 9px;border-radius:99px;background:#edf8f5;color:#3e685f}.spld-rhyme-clue{display:block;color:#55736d;font-size:13px;font-style:normal;font-weight:800}.spld-rhyme-choice{gap:7px}.spld-rhyme-card{display:flex;align-items:center;gap:8px}.spld-rhyme-card i{display:inline-grid;place-items:center;width:34px;height:28px;border-radius:9px;background:#e7f5f0;color:#287768;font-size:16px;font-style:normal;font-weight:900;text-transform:uppercase}.spld-rhyme-card b{font-size:35px}.spld-triple-picture{font-size:64px;line-height:1}.spld-triple-listen{background:#b06694}.spld-stroke-target{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:#fff;box-shadow:0 5px 14px rgba(78,54,147,.08)}.spld-stroke-target span{font-weight:750;color:#6d6385}.spld-stroke-target strong{font-size:42px;color:#3279a3}.spld-stroke-target small{margin-left:auto;color:#5d7c94}.spld-stroke-slots{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:17px 0}.spld-stroke-slot{width:92px;min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px dashed #8bbfd6;border-radius:14px;background:#fff;color:#4a7890}.spld-stroke-slot b{font-size:12px}.spld-stroke-slot strong{font-size:24px}.spld-stroke-slot.filled{border-style:solid;background:#edf9fe}.spld-stroke-options{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}.spld-stroke-option{min-width:76px;min-height:52px;border:2px solid #a9d1e2;border-radius:12px;background:#fff;color:#2f7799;font-size:17px;font-weight:850;cursor:pointer}.spld-stroke-option.used{opacity:.42}@media (max-width:620px){.spld-stroke-slot{width:68px;min-height:67px}.spld-stroke-option{min-width:64px}.spld-sound-scene strong{font-size:20px}}`;
   document.head.appendChild(advancedStyle);
   const touchTargetStyle = document.createElement('style');
   touchTargetStyle.textContent = `.spld-p1-lab .spld-lab-close{width:44px;height:44px}.spld-p1-lab .spld-lab-heading{padding-right:52px}.spld-p1-lab .spld-lab-tools button,.spld-p1-lab .spld-lab-result-actions button,.spld-p1-lab .spld-sound-scene button,.spld-p1-lab .spld-triple-listen{min-width:40px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}`;
