@@ -2,14 +2,42 @@
 (function () {
   'use strict';
   const rotate = (items, index) => items.slice(index % items.length).concat(items.slice(0, index % items.length));
+  const sceneBanks = {
+    faceMatch: ['收到好消息', '玩具不見了', '輪到自己分享', '禮物突然出現', '聽到陌生聲音', '安靜坐窗邊', '作品未如預期', '完成挑戰'],
+    gazeClue: ['頭部轉向紅色物品', '面向閱讀材料', '視線落在水樽', '望向門邊雨具', '身體轉向入口', '看著地上小狗', '抬頭望時間提示', '面向牆上作品'],
+    emotionZone: ['身體放鬆且安靜', '手心出汗聲音快', '拳頭握緊', '眼皮重想休息', '專心完成小步', '期待活動開始', '想起失敗經驗', '知道下一步'],
+    voiceVolume: ['圖書館有人閱讀', '戶外需要互相聽見', '突然聲音太多', '走到安靜角落', '不方便說話', '聽不清最後一句', '耳朵很敏感', '需要暫停'],
+    storyOrder: ['準備加入小組', '遇到熟悉的人', '大家正在排隊', '想借物品', '對方作出回應', '對方願意幫忙', '活動快結束', '準備離開'],
+    wholePicture: ['綠地、長椅和玩耍的人', '黑板、課本和學生', '站牌、車輛和等候的人', '煮食工具和食材', '蛋糕、禮物和人群', '書架、座位和翻書的人', '雨具、濕地和出門的人', '球具、場地和運動的人'],
+    changeCard: ['戶外活動遇上大雨', '活動次序重新安排', '房間暫時不能使用', '由一個活動轉換', '物品暫時找不到', '時間表出現新符號', '不清楚應找誰', '需要轉換時間'],
+    turnTaking: ['同伴使用共同物品', '顯示下一位提示', '前一位仍在完成', '等候三秒', '準備接手步驟', '交物品給下一位', '隊伍前移一格', '輪流分享想法'],
+    spaceShield: ['對方走得太近', '想碰物品前', '走廊遇到熟人', '身邊空間太窄', '需要說出不舒服', '對方伸手靠近', '未能處理界線', '等對方回答'],
+    toneClue: ['柔和表情和語氣', '說話速度加快', '聲音較大眉頭皺起', '分享好消息', '語速平穩', '說話者不安', '收到幫助後', '需要較多距離'],
+    sensoryFilter: ['環境很多聲音', '燈光太亮', '桌面物品太多', '身體疲累', '需要喝水', '座位人流多', '旁邊聲音分心', '想離開刺激'],
+    bodyModel: ['角色舉手', '角色打招呼', '聽到指示', '原地等待', '示意桌上物品', '坐下聆聽', '面向說話者', '身體表示注意'],
+    switchLight: ['出現紅色提示', '出現綠色提示', '換上規則卡', '新舊規則不同', '按形狀', '按顏色', '不清楚規則', '慢慢轉換'],
+    calmTools: ['心跳加快', '事情太多', '口渴發熱', '需要安心物', '聲音難放鬆', '想看流程', '需要成人支持', '需要不被催促'],
+    buildTogether: ['同伴放第一塊', '輪到自己接續', '開始前通知大家', '不知同伴需要甚麼', '材料共同使用', '同伴說明下一步', '有人完成小步', '一起觀看作品'],
+    falseBelief: ['角色離開前看見左邊', '另一人只看見桌面', '物品被移到新位置', '想起最後看見甚麼', '房間有幾個位置', '角色沒有看見移動', '各人只知一部分', '根據視線找線索'],
+    hiddenMeaning: ['微笑但語速慢', '嘈雜場景說話', '說完低頭停頓', '輕鬆表情分享', '語氣平淡眉頭皺起', '尷尬場面', '等待你的回應', '禮貌結束談話'],
+    conflictRx: ['兩人想用同一物品', '說話速度變快', '意見不同但安全', '方法未令雙方滿意', '想表達感受', '先聽一句', '共同訂規則', '情緒升高'],
+    topicRelay: ['分享一項興趣', '你也熟悉的話題', '剛說完感受', '仍未完成句子', '想用短句接續', '同一主題交流', '不確定重點', '想轉換話題'],
+    humorClue: ['字面和意思不同', '兩詞讀音相近', '事情很誇張', '結果出乎意料', '角色把話聽錯', '一詞兩個意思', '結尾轉折', '沒有針對特徵'],
+    emotionForecast: ['活動臨時取消', '收到期待消息', '第一次到陌生地點', '朋友表情低落', '需要整理感受', '想有人陪伴', '先表示理解', '超出能力範圍'],
+    intentGaze: ['看向水樽伸手', '望時間提示', '反覆看出口', '舉手望老師', '看空出的座位', '翻看書本', '走近安靜位置', '望向活動'],
+    ruleGear: ['分類方法由色彩轉換', '規則要求看大小', '出現新規則卡', '先確認規則', '舊做法不適用', '聽不清規則', '放下原分類', '跟示範轉換'],
+    viewpoint: ['坐在桌另一邊', '站在窗戶附近', '距離門口較近', '椅子左邊', '畫作右邊', '盒子旁邊', '物品被遮住', '面向前方燈'],
+    socialScript: ['第一次到新地方', '和新同學打招呼', '找休息位置', '帶安心物品', '想知活動多久', '需要禮貌離開', '不確定時找支援', '拆成三小步'],
+    sensoryAlert: ['聲音逐漸變大', '燈光不舒服', '出現疲累訊號', '想說需要休息', '感到口渴', '確認離開路線', '找不到方法', '需要提示卡']
+  };
   const makeActivity = (id, icon, title, focus, description, answers, alternatives, hintLead = '先看目前場景') => ({
     id, icon, title, focus, description,
     rounds: answers.map((answer, index) => ({
-      scene: `${icon} 線索 ${index + 1}：${answer}`,
-      prompt: `${description}。哪一項最符合現在的線索？`,
+      scene: `${icon} 情境 ${index + 1}：${sceneBanks[id]?.[index] || '先觀察人物、環境和正在發生的事。'}`,
+      prompt: `${description}。哪一項最符合現在的情境？`,
       answer,
-      choices: rotate([answer, ...rotate(alternatives, index).slice(0, 2)], index % 3),
-      hint: `${hintLead}；可以選「${answer}」。`
+      choices: rotate([answer, ...rotate(alternatives, index).slice(0, 3)], index % 4),
+      hint: `${hintLead}；先比較四張回應卡的意思，再選最安全、最尊重或最適合的一張。`
     }))
   });
   const lower = [
@@ -138,7 +166,7 @@
   function status(text,kind=''){const n=q('#asd15Status');if(n){n.textContent=text;n.className=`asd15-status ${kind}`}}
   function answer(choice,r){if(choice!==r.answer){status(`↗ ${r.hint}`,'try');speak(r.hint);return}status(`✓ 「${choice}」很符合現在的線索。`,'ok');speak(`做得好。${choice}很符合現在的線索。`);host.classList.add('asd15-success');qa('[data-asd15-answer]').forEach(b=>{b.disabled=true;if(b.dataset.asd15Answer===choice)b.classList.add('correct')});window.setTimeout(()=>{host?.classList.remove('asd15-success');roundIndex+=1;roundIndex<active.rounds.length?render():finish()},720)}
   function finish(){options.onComplete?.({label:`${active.title} · ${labels[options.stage||'lower']}`,mode:`asd15-${active.id}`,total:active.rounds.length,completedAt:new Date().toLocaleString('zh-HK')});shell(`<header class="asd15-head"><span>${labels[options.stage||'lower']}</span><h2 id="asd15Title">${active.icon} 完成八題小練習</h2><p>你已逐題完成這項結構化練習。這是本節回顧，不比較社交能力。</p></header><section class="asd15-finish"><b>今日策略回顧</b><p>你可記下一個對自己有用的小步，下一次再按自己的節奏練習。</p></section><div class="asd15-actions"><button id="asd15Replay">↺ 再玩這一項</button><button id="asd15Menu" class="primary">選另一項</button></div>`);q('#asd15Replay')?.addEventListener('click',ready);q('#asd15Menu')?.addEventListener('click',menu);focusSoon('#asd15Menu')}
-  function onKey(e){if(!host)return;if(e.key==='Escape'){e.preventDefault();close();return}if(/^[1-3]$/.test(e.key)&&active){const c=active.rounds[roundIndex]?.choices?.[Number(e.key)-1];if(c){e.preventDefault();answer(c,active.rounds[roundIndex])}}}
+  function onKey(e){if(!host)return;if(e.key==='Escape'){e.preventDefault();close();return}if(/^[1-4]$/.test(e.key)&&active){const c=active.rounds[roundIndex]?.choices?.[Number(e.key)-1];if(c){e.preventDefault();answer(c,active.rounds[roundIndex])}}}
   function styles(){if(document.getElementById('asd15-style'))return;const s=document.createElement('style');s.id='asd15-style';s.textContent=`.asd15-backdrop{position:fixed;inset:0;z-index:1170;display:grid;place-items:center;padding:16px;background:rgba(23,30,61,.77);backdrop-filter:blur(5px)}.asd15-lab{position:relative;width:min(980px,100%);max-height:94vh;overflow:auto;padding:clamp(18px,3vw,30px);border:2px solid #fff;border-radius:28px;background:#fbfbff;color:#34476b;box-shadow:0 25px 72px rgba(5,12,38,.47)}.asd15-close{position:absolute;top:14px;right:15px;width:48px;height:48px;border:0;border-radius:50%;background:#eaecfb;color:#3d4b72;font-size:28px;font-weight:900}.asd15-head{padding-right:52px}.asd15-head>span{color:#6755aa;font-size:13px;font-weight:950;letter-spacing:.08em}.asd15-head h2{margin:5px 0;color:#374b7d;font-size:clamp(26px,4vw,38px);line-height:1.15}.asd15-head p{max-width:720px;margin:0;color:#63738f;font-size:15px;line-height:1.6}.asd15-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}.asd15-card{min-height:164px;padding:15px;border:3px solid #d6d7f1;border-radius:20px;background:#fff;color:#354968;text-align:left}.asd15-card:hover{border-color:#7869c6;background:#f7f6ff}.asd15-card>span{display:block;font-size:35px}.asd15-card strong{display:block;margin-top:7px;font-size:18px}.asd15-card small{display:block;margin-top:5px;color:#685aae;font-weight:900}.asd15-card em{display:inline-block;margin-top:10px;padding:4px 8px;border-radius:999px;background:#f0effc;color:#65708b;font-style:normal;font-size:12px;font-weight:900}.asd15-note,.asd15-ready,.asd15-finish{margin-top:18px;padding:15px 17px;border-left:5px solid #8676cd;border-radius:15px;background:#f3f2ff;color:#4d4678;font-weight:800;line-height:1.55}.asd15-ready ol{display:grid;gap:6px;margin:8px 0 0;padding-left:23px}.asd15-actions{display:flex;justify-content:center;gap:11px;margin-top:18px}.asd15-actions button,.asd15-tools button{min-height:46px;padding:0 14px;border:2px solid #cac9e8;border-radius:13px;background:#fff;color:#465577;font-size:15px;font-weight:900}.asd15-actions .primary{border-color:#6956b6;background:#6956b6;color:#fff}.asd15-progress{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;margin-top:19px;color:#574b97;font-weight:950}.asd15-progress i{height:12px;overflow:hidden;border-radius:999px;background:#e7e5f8}.asd15-progress em{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#7664c4,#69a9d7)}.asd15-scene{display:grid;grid-template-columns:auto 1fr;gap:15px;align-items:center;margin-top:18px;padding:17px;border:2px solid #e1e0f2;border-radius:20px;background:#fff}.asd15-scene span{font-size:54px}.asd15-scene p{margin:0;color:#455775;font-size:18px;font-weight:900;line-height:1.45}.asd15-prompt{margin:18px 0 0;color:#354b70;font-size:18px;font-weight:900;line-height:1.55}.asd15-mission{margin-top:16px;padding:14px;border-radius:18px;background:#f3fbf8;border:2px solid #b7dacf}.asd15-dock{display:flex;gap:12px;align-items:center;min-height:72px;padding:12px 14px;border:3px dashed #4d9a84;border-radius:15px;background:#fff;color:#315f56;cursor:copy}.asd15-dock.dragging{border-style:solid;border-color:#2c806d;background:#e5f5ef}.asd15-dock>span{font-size:30px}.asd15-dock b,.asd15-dock small{display:block}.asd15-dock small{margin-top:3px;color:#58776e;font-weight:800}.asd15-mission>p{margin:10px 0 0;color:#526d67;font-size:14px;font-weight:800}.asd15-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}.asd15-options button{min-height:78px;padding:11px;border:3px solid #d3d8ee;border-radius:18px;background:#fff;color:#3d516f;text-align:left;font-size:16px;font-weight:900}.asd15-options button[draggable="true"]{cursor:grab}.asd15-options button:active{cursor:grabbing}.asd15-options button b{display:inline-grid;place-items:center;width:31px;height:31px;margin-right:8px;border-radius:50%;background:#e9e7fb;color:#5d4fa5}.asd15-options button.correct{border-color:#6baf91;background:#effbf4}.asd15-options button:disabled{opacity:.85}.asd15-tools{display:flex;flex-wrap:wrap;gap:9px;margin-top:17px}.asd15-status{min-height:30px;margin:14px 0 0;color:#64738d;font-size:15px;font-weight:850;line-height:1.5}.asd15-status.ok{color:#287752}.asd15-status.try{color:#a94c5b}.asd15-status.hint{color:#526c9e}.asd15-status.pause{color:#7b6440}.asd15-lab button:focus-visible,.asd15-dock:focus-visible{outline:4px solid #125f9b;outline-offset:3px}.asd15-lab button:active{transform:scale(.97)}@media(max-width:720px){.asd15-lab{padding:18px}.asd15-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.asd15-card{min-height:154px}.asd15-options{grid-template-columns:1fr}.asd15-actions{flex-direction:column}.asd15-actions button{width:100%}}@media(max-width:420px){.asd15-grid{grid-template-columns:1fr}.asd15-card{min-height:124px}.asd15-options button{min-height:70px}.asd15-tools button{min-height:44px}}@media(prefers-reduced-motion:reduce){.asd15-lab button{transition:none}}`;document.head.appendChild(s)}
   window.ASD_FIFTEEN_CATALOGUE_LAB={open(next={}){close();options=next;motionOn=!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;returnFocus=next.trigger||(document.activeElement instanceof HTMLElement?document.activeElement:null);styles();host=document.createElement('div');host.id='asdFifteenCatalogueHost';document.body.appendChild(host);document.addEventListener('keydown',onKey);menu()},activityCards(stage='lower'){return STAGES[stage].map(a=>({id:`asd15-${stage}-${a.id}`,...a}))}};
 })();
