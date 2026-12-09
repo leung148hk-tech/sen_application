@@ -28,6 +28,22 @@
     { target: '火', steps: ['點', '撇', '撇', '捺'], hint: '火字先點、再撇，最後向左右伸展。', meaning: '✍️ 像火花向兩邊散開' },
   ];
 
+  const CUSTOM_STROKE_LIBRARY = [
+    { target: '五', steps: ['橫', '豎', '橫折', '橫'], hint: '五字先寫上橫，再寫中間轉折，最後封下面。', meaning: '✍️ 先上後下，逐筆完成' },
+    { target: '六', steps: ['點', '橫', '撇', '點'], hint: '六字先點、再橫，最後寫左右兩點。', meaning: '✍️ 先看上方，再向左右伸展' },
+    { target: '田', steps: ['豎', '橫折', '橫', '豎', '橫'], hint: '田字先畫外框，再補中間的橫和豎。', meaning: '✍️ 外框完成後再分格' },
+    { target: '白', steps: ['撇', '豎', '橫折', '橫', '橫'], hint: '白字先撇，再寫外框，最後補兩橫。', meaning: '✍️ 先外形，再補裡面' },
+    { target: '生', steps: ['撇', '橫', '橫', '豎', '橫'], hint: '生字先撇，再寫三橫和中間豎。', meaning: '✍️ 由上到下逐筆完成' },
+    { target: '字', steps: ['點', '點', '橫撇', '橫鉤', '豎鉤', '撇', '點'], hint: '字的上面是寶蓋，下面再寫子。', meaning: '✍️ 先上部件，再下部件' },
+    { target: '早', steps: ['豎', '橫折', '橫', '橫', '豎'], hint: '早字先寫日，再寫下面一豎。', meaning: '✍️ 日字加一豎' },
+    { target: '回', steps: ['豎', '橫折', '豎', '橫折', '橫'], hint: '回字先寫外框，再寫內框，最後封口。', meaning: '✍️ 先外後內，最後封口' },
+  ];
+
+  const savedStrokeTargets = (() => {
+    try { return JSON.parse(localStorage.getItem('sen-spld-p1-custom-strokes') || '[]'); } catch (_) { return []; }
+  })();
+  const savedCustomRounds = savedStrokeTargets.map((target) => CUSTOM_STROKE_LIBRARY.find((item) => item.target === target)).filter(Boolean).map((item) => ({ ...item, prompt: `請按「${item.target}」字的正確筆順選筆劃。`, success: `你完成了「${item.target}」字的筆順。` }));
+
   const activities = {
     assembly: {
       icon: '🧩',
@@ -87,7 +103,8 @@
         { target: '土', prompt: '請按「土」字的正確筆順選筆劃。', steps: ['橫', '豎', '橫'], hint: '先寫上面短橫，再寫中間豎，最後寫下面長橫。', meaning: '✍️ 每次只按一筆', success: '你完成了「土」字的筆順。' },
         { target: '山', prompt: '請按「山」字的正確筆順選筆劃。', steps: ['豎', '豎折', '豎'], hint: '先寫中間直線，再寫左邊轉到底部，最後補右邊直線。', meaning: '✍️ 每次只按一筆', success: '你完成了「山」字的筆順。' },
         { target: '十', prompt: '請按「十」字的正確筆順選筆劃。', steps: ['橫', '豎'], hint: '先畫一條橫線，再從中間向下寫一豎。', meaning: '✍️ 每次只按一筆', success: '你完成了「十」字的筆順。' },
-        ...STROKE_LIBRARY.map((item) => ({ ...item, prompt: `請按「${item.target}」字的正確筆順選筆劃。`, success: `你完成了「${item.target}」字的筆順。` }))
+        ...STROKE_LIBRARY.map((item) => ({ ...item, prompt: `請按「${item.target}」字的正確筆順選筆劃。`, success: `你完成了「${item.target}」字的筆順。` })),
+        ...savedCustomRounds
       ]
     },
     triple: {
@@ -372,12 +389,15 @@
   function openStrokeLibrary() {
     const dialog = document.querySelector('.spld-p1-lab');
     if (!dialog || document.querySelector('.spld-stroke-library')) return;
-    const currentTargets = new Set(active.rounds.slice(16).map((round) => round.target));
-    dialog.insertAdjacentHTML('beforeend', `<div class="spld-stroke-library" role="dialog" aria-label="自訂筆劃字庫"><div><strong>自訂筆劃字庫</strong><button type="button" id="spldStrokeLibraryClose" aria-label="關閉字庫">×</button></div><p>選擇想加入的常用字。套用後會接在基礎 16 關之後，學生可逐關練習。</p><div class="spld-stroke-library-grid">${STROKE_LIBRARY.map((item) => `<label><input type="checkbox" value="${item.target}" ${currentTargets.has(item.target) ? 'checked' : ''}><strong>${item.target}</strong><small>${item.steps.length} 筆</small></label>`).join('')}</div><button type="button" class="spld-stroke-library-apply" id="spldStrokeLibraryApply">✓ 套用字庫</button></div>`);
+    const allLibrary = [...STROKE_LIBRARY, ...CUSTOM_STROKE_LIBRARY];
+    const currentTargets = new Set(active.rounds.slice(8).map((round) => round.target));
+    dialog.insertAdjacentHTML('beforeend', `<div class="spld-stroke-library" role="dialog" aria-label="自訂筆劃字庫"><div><strong>自訂筆劃字庫</strong><button type="button" id="spldStrokeLibraryClose" aria-label="關閉字庫">×</button></div><p>選擇想加入的常用字。套用後會接在基礎 8 關之後，選擇會保存在這部裝置。</p><div class="spld-stroke-library-grid">${allLibrary.map((item) => `<label><input type="checkbox" value="${item.target}" ${currentTargets.has(item.target) ? 'checked' : ''}><strong>${item.target}</strong><small>${item.steps.length} 筆</small></label>`).join('')}</div><button type="button" class="spld-stroke-library-apply" id="spldStrokeLibraryApply">✓ 套用並保存字庫</button></div>`);
     document.querySelector('#spldStrokeLibraryClose')?.addEventListener('click', () => document.querySelector('.spld-stroke-library')?.remove());
     document.querySelector('#spldStrokeLibraryApply')?.addEventListener('click', () => {
-      const selected = [...document.querySelectorAll('.spld-stroke-library input:checked')].map((input) => STROKE_LIBRARY.find((item) => item.target === input.value)).filter(Boolean);
-      activities.stroke.rounds = [...activities.stroke.rounds.slice(0, 16), ...selected.map((item) => ({ ...item, prompt: `請按「${item.target}」字的正確筆順選筆劃。`, success: `你完成了「${item.target}」字的筆順。` }))];
+      const selected = [...document.querySelectorAll('.spld-stroke-library input:checked')].map((input) => allLibrary.find((item) => item.target === input.value)).filter(Boolean);
+      const saved = selected.filter((item) => CUSTOM_STROKE_LIBRARY.some((custom) => custom.target === item.target)).map((item) => item.target);
+      localStorage.setItem('sen-spld-p1-custom-strokes', JSON.stringify(saved));
+      activities.stroke.rounds = [...activities.stroke.rounds.slice(0, 8), ...selected.map((item) => ({ ...item, prompt: `請按「${item.target}」字的正確筆順選筆劃。`, success: `你完成了「${item.target}」字的筆順。` }))];
       roundIndex = 0; selectedStrokes = []; strokeOptions = makeStrokeOptions(activities.stroke.rounds[0].steps);
       document.querySelector('.spld-stroke-library')?.remove(); renderRound();
     });
