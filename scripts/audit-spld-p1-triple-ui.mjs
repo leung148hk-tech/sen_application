@@ -2,8 +2,8 @@ import { spawn } from 'node:child_process';
 import { writeFile } from 'node:fs/promises';
 
 const port = 9474;
-const reportPath = '/home/ubuntu/sen_application/SPLD_P1_TRIPLE_UI_AUDIT_20260824.json';
-const url = 'file:///home/ubuntu/sen_application/index.html?spldP1TripleUiAudit=20260824';
+const reportPath = `${process.cwd()}/spld-p1-triple-ui-audit.json`;
+const url = `file://${process.cwd()}/index.html?spldP1TripleUiAudit=${Date.now()}`;
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const chrome = spawn('chromium', ['--headless', '--no-sandbox', '--disable-gpu', '--allow-file-access-from-files', `--remote-debugging-port=${port}`, '--user-data-dir=/tmp/spld-p1-triple-ui-audit', 'about:blank'], { stdio: 'ignore' });
 
@@ -63,6 +63,9 @@ try {
       progress: document.querySelector('.spld-lab-progress span')?.textContent.trim() || '',
       picture: document.querySelector('.spld-triple-picture')?.textContent.trim() || '',
       prompt: document.querySelector('.spld-lab-prompt')?.textContent.trim() || '',
+      pictureLabel: document.querySelector('.spld-triple-picture-card b')?.textContent.trim() || '',
+      visualClue: document.querySelector('.spld-triple-picture-card small')?.textContent.trim() || '',
+      listen: document.querySelector('#spldTripleListen')?.textContent.trim() || '',
       choices: [...document.querySelectorAll('[data-choice]')].map((button) => button.dataset.choice || '')
     }))()`);
     rounds.push(round);
@@ -71,8 +74,8 @@ try {
   }
   const finished = await evaluate(client, `document.querySelector('.spld-lab-result h2')?.textContent.trim() || ''`);
   const issues = [];
-  for (const key of ['picture', 'prompt']) if (new Set(rounds.map((round) => round[key])).size !== 8) issues.push(`${key} 在實際介面中重覆。`);
-  if (rounds.some((round) => !round.progress.includes('/ 8') || round.choices.length !== 3 || round.prompt.includes('溫習小題'))) issues.push('實際介面的八關進度、選項或題幹不完整。');
+  for (const key of ['picture', 'pictureLabel', 'visualClue']) if (new Set(rounds.map((round) => round[key])).size !== 8) issues.push(`${key} 在實際介面中重覆或缺失。`);
+  if (rounds.some((round) => !round.progress.includes('/ 8') || round.choices.length !== 3 || !round.listen.includes('聽粵語'))) issues.push('實際介面的八關進度、選項或粵語聆聽按鈕不完整。');
   if (!finished.includes('完成 圖文音三連配對')) issues.push('八關完成頁未正常顯示。');
   const output = { rounds, finished, failureCount: issues.length, issues };
   await writeFile(reportPath, `${JSON.stringify(output, null, 2)}\n`);
