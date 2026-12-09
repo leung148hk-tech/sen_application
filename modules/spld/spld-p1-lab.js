@@ -25,7 +25,22 @@
     { target: '中', steps: ['豎', '橫折', '橫', '豎'], hint: '中間直線穿過口形，最後補中間的豎。', meaning: '✍️ 先外框，再看中間' },
     { target: '天', steps: ['橫', '橫', '撇', '捺'], hint: '天字先寫兩橫，再寫撇和捺。', meaning: '✍️ 先上面兩橫，再向左右伸展' },
     { target: '王', steps: ['橫', '橫', '豎', '橫'], hint: '王字有三橫一豎，按由上到下的順序。', meaning: '✍️ 三橫一豎，逐格完成' },
-    { target: '火', steps: ['點', '撇', '撇', '捺'], hint: '火字先點、再撇，最後向左右伸展。', meaning: '✍️ 像火花向兩邊散開' },
+    { target: '火', steps: ['點', '撇', '撇', '捺'], hint: '火字先點、再撇，最後向左右伸展。', meaning: '✍️ 像火花向兩邊散開', structure: '獨體' },
+    { target: '休', steps: ['撇', '豎', '橫', '豎', '撇', '捺'], hint: '休字左邊是人，右邊是木；先寫人，再寫木。', meaning: '✍️ 左右結構：人＋木', structure: '左右結構' },
+    { target: '林', steps: ['橫', '豎', '撇', '捺', '橫', '豎', '撇', '捺'], hint: '林字是兩個木排在左右，先寫左木，再寫右木。', meaning: '✍️ 左右結構：木＋木', structure: '左右結構' },
+    { target: '好', steps: ['撇點', '撇', '橫折鉤', '橫', '豎', '橫'], hint: '好字左邊是女，右邊是子；先女後子。', meaning: '✍️ 左右結構：女＋子', structure: '左右結構' },
+    { target: '花', steps: ['橫', '豎', '豎', '撇', '豎', '撇', '捺'], hint: '花字上面是草字頭，下面是化；先上後下。', meaning: '✍️ 上下結構：艹＋化', structure: '上下結構' },
+    { target: '字', steps: ['點', '點', '橫撇', '橫鉤', '豎鉤', '撇', '點'], hint: '字的上面是寶蓋，下面是子；先上後下。', meaning: '✍️ 上下結構：宀＋子', structure: '上下結構' },
+    { target: '包', steps: ['撇', '橫折鉤', '撇', '豎彎鉤'], hint: '包字外面包住裡面，先寫外面的撇和折鉤，再寫裡面。', meaning: '✍️ 半包圍結構：外框包住內部', structure: '半包圍結構' },
+    { target: '回', steps: ['豎', '橫折', '豎', '橫折', '橫'], hint: '回字先寫外框，再寫內框，最後封口。', meaning: '✍️ 全包圍結構：外框包住內框', structure: '全包圍結構' },
+    { target: '明', steps: ['豎', '橫折', '橫', '橫', '撇', '橫折鉤', '橫', '橫'], hint: '明字左邊是日，右邊是月；先左後右。', meaning: '✍️ 左右結構：日＋月', structure: '左右結構' },
+    { target: '河', steps: ['點', '點', '提', '橫', '豎', '橫折', '橫', '豎鉤'], hint: '河字左邊是三點水，右邊是可；先左後右。', meaning: '✍️ 左右結構：氵＋可', structure: '左右結構' },
+    { target: '苗', steps: ['橫', '豎', '豎', '豎', '橫折', '橫', '豎', '橫'], hint: '苗字上面是草字頭，下面是田；先上後下。', meaning: '✍️ 上下結構：艹＋田', structure: '上下結構' },
+    { target: '早', steps: ['豎', '橫折', '橫', '橫', '豎'], hint: '早字上面是日，下面加一豎；先上後下。', meaning: '✍️ 上下結構：日＋十', structure: '上下結構' },
+    { target: '問', steps: ['點', '豎', '橫折鉤', '豎', '橫折', '橫', '豎', '橫折', '橫', '橫', '豎'], hint: '問字外面是門，裡面是口；先外後內。', meaning: '✍️ 半包圍結構：門＋口', structure: '半包圍結構' },
+    { target: '近', steps: ['撇', '撇', '撇', '橫', '豎', '點', '橫折折撇'], hint: '近字先寫斤，再寫走之底；先內後外。', meaning: '✍️ 半包圍結構：斤＋辶', structure: '半包圍結構' },
+    { target: '田', steps: ['豎', '橫折', '橫', '豎', '橫'], hint: '田字先寫外框，再補中間的橫和豎。', meaning: '✍️ 全包圍結構：外框包住內部', structure: '全包圍結構' },
+    { target: '國', steps: ['豎', '橫折', '橫', '撇', '捺', '橫', '豎', '橫折', '橫', '點', '橫'], hint: '國字先寫外框，再寫裡面，最後封口。', meaning: '✍️ 全包圍結構：囗包住或', structure: '全包圍結構' },
   ];
 
   const CUSTOM_STROKE_LIBRARY = [
@@ -36,7 +51,7 @@
     { target: '生', steps: ['撇', '橫', '橫', '豎', '橫'], hint: '生字先撇，再寫三橫和中間豎。', meaning: '✍️ 由上到下逐筆完成' },
     { target: '字', steps: ['點', '點', '橫撇', '橫鉤', '豎鉤', '撇', '點'], hint: '字的上面是寶蓋，下面再寫子。', meaning: '✍️ 先上部件，再下部件' },
     { target: '早', steps: ['豎', '橫折', '橫', '橫', '豎'], hint: '早字先寫日，再寫下面一豎。', meaning: '✍️ 日字加一豎' },
-    { target: '回', steps: ['豎', '橫折', '豎', '橫折', '橫'], hint: '回字先寫外框，再寫內框，最後封口。', meaning: '✍️ 先外後內，最後封口' },
+    { target: '同', steps: ['豎', '橫折鉤', '橫', '豎', '橫折', '橫'], hint: '同字外框包住一個口，先看外面，再完成裡面。', meaning: '✍️ 半包圍結構：冂＋一＋口', structure: '半包圍結構' },
   ];
 
   const savedStrokeTargets = (() => {
@@ -195,13 +210,45 @@
   let strokeOptions = [];
   let result = { correct: 0, retries: 0, hints: 0 };
   let completed = false;
+  let speechRun = 0;
 
   function speak(text) {
-    if (!('speechSynthesis' in window) || typeof window.SpeechSynthesisUtterance !== 'function') return;
+    if (!window.speechSynthesis || typeof window.SpeechSynthesisUtterance !== 'function') return;
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text.replace(/[「」＿＿]/g, ''));
     utterance.lang = 'zh-HK';
     utterance.rate = 0.72;
+    const voices = window.speechSynthesis.getVoices?.() || [];
+    utterance.voice = voices.find((voice) => voice.lang?.toLowerCase() === 'zh-hk') || voices.find((voice) => voice.lang?.toLowerCase().startsWith('zh')) || null;
+    window.speechSynthesis.speak(utterance);
+  }
+
+  function speakTriple(round, button) {
+    const status = document.querySelector('.spld-triple-status');
+    const run = ++speechRun;
+    if (!window.speechSynthesis || typeof window.SpeechSynthesisUtterance !== 'function') {
+      if (status) status.textContent = '裝置未提供語音；可以照看圖和字形作答。';
+      button?.classList.remove('is-speaking');
+      return;
+    }
+    button.disabled = true;
+    button.classList.add('is-speaking');
+    if (status) status.textContent = '正在朗讀「' + round.audio + '」⋯⋯';
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(round.audio);
+    utterance.lang = 'zh-HK';
+    utterance.rate = 0.72;
+    const voices = window.speechSynthesis.getVoices?.() || [];
+    utterance.voice = voices.find((voice) => voice.lang?.toLowerCase() === 'zh-hk') || voices.find((voice) => voice.lang?.toLowerCase().startsWith('zh')) || null;
+    const finish = (message) => {
+      if (run !== speechRun) return;
+      button.disabled = false;
+      button.classList.remove('is-speaking');
+      if (status) status.textContent = message;
+    };
+    utterance.onstart = () => { if (run === speechRun && status) status.textContent = '正在朗讀「' + round.audio + '」⋯⋯'; };
+    utterance.onend = () => finish('已讀完；可以再聽一次或按字詞。');
+    utterance.onerror = () => finish('語音未能播放；可以照看圖和字形作答。');
     window.speechSynthesis.speak(utterance);
   }
 
@@ -214,8 +261,8 @@
 
   function makeStrokeOptions(steps) {
     const order = STROKE_OPTION_ORDERS[roundIndex] || [1, 0, 2, 3];
-    return order
-      .filter((index) => index < steps.length)
+    const indices = [...new Set([...order, ...steps.map((_, index) => index)])].filter((index) => index < steps.length);
+    return indices
       .map((index) => ({ id: `${steps[index]}-${index + 1}`, label: steps[index] }));
   }
 
@@ -257,8 +304,8 @@
   }
 
   function strokeVisual(label) {
-    const marks = { '橫': '一', '豎': '丨', '撇': '丿', '捺': '㇏', '橫折': '㇕', '豎折': '㇑' };
-    const arrows = { '橫': '→', '豎': '↓', '撇': '↙', '捺': '↘', '橫折': '↘', '豎折': '↘' };
+    const marks = { '橫': '一', '豎': '丨', '撇': '丿', '捺': '㇏', '橫折': '㇕', '豎折': '㇑', '撇點': '丿丶', '橫折鉤': '㇆', '豎彎鉤': '乚', '橫撇': '㇇', '橫鉤': '乛' };
+    const arrows = { '橫': '→', '豎': '↓', '撇': '↙', '捺': '↘', '橫折': '↘', '豎折': '↘', '撇點': '↙↘', '橫折鉤': '↘↷', '豎彎鉤': '↓↷', '橫撇': '→↙', '橫鉤': '→↷' };
     const extraMarks = { '豎鉤': '亅', '點': '丶' };
     const extraArrows = { '豎鉤': '↓↷', '點': '↘' };
     return `<span class="spld-stroke-glyph" aria-hidden="true"><b>${marks[String(label)] || extraMarks[String(label)] || '✦'}</b><i>${arrows[String(label)] || extraArrows[String(label)] || '·'}</i></span>`;
@@ -298,6 +345,8 @@
   }
 
   function renderRound() {
+    window.speechSynthesis?.cancel();
+    speechRun += 1;
     const round = currentRound();
     const total = active.rounds.length;
     const progress = `<div class="spld-lab-progress"><span>第 ${roundIndex + 1} / ${total} 關</span><div><i style="width:${((roundIndex + 1) / total) * 100}%"></i></div></div>`;
@@ -310,9 +359,9 @@
       const placementInstruction = round.guide.includes('上') ? '把部件拖到上面或下面的位置；或先按一個部件，系統會放到合適的位置。' : '把部件拖到左右位置；或先按一個部件，系統會放到合適的位置。';
       activityMarkup = `<div class="spld-assembly-guide"><span>目標字</span><strong>${round.target}</strong><small>${round.guide} 結構</small></div><p class="spld-lab-prompt">${round.prompt}</p><p class="spld-lab-meaning">${round.meaning}</p><div class="spld-assembly-slots" aria-label="部件拼盤"><button type="button" class="spld-part-slot" data-slot="0" data-sen-drop-zone="part"><span>${slotLabels[0]}</span><strong>${selectedParts[0] || '？'}</strong></button><span class="spld-plus">＋</span><button type="button" class="spld-part-slot" data-slot="1" data-sen-drop-zone="part"><span>${slotLabels[1]}</span><strong>${selectedParts[1] || '？'}</strong></button></div><p class="spld-lab-instruction">${placementInstruction}</p><div class="spld-part-bank">${displayedAssemblyParts(round).map((part) => `<button type="button" class="spld-part-piece ${selectedParts.includes(part) ? 'used' : ''}" data-part="${part}" draggable="${!selectedParts.includes(part)}" data-sen-drag-source ${selectedParts.includes(part) ? 'disabled' : ''}>${part}</button>`).join('')}</div>`;
     } else if (active === activities.stroke) {
-      activityMarkup = `<div class="spld-stroke-target"><span>目標字</span><strong>${round.target}</strong><small>${round.steps.length} 筆 · ${roundIndex < 16 ? '基礎字庫' : '自訂字庫'}</small></div><p class="spld-lab-prompt">${round.prompt}</p><p class="spld-lab-meaning">${round.meaning}</p><div class="spld-stroke-slots">${round.steps.map((_, index) => `<div class="spld-stroke-slot ${selectedStrokes[index] ? 'filled' : ''}"><b>${index + 1}</b>${selectedStrokes[index] ? strokeVisual(selectedStrokes[index].label) : '<span class="spld-stroke-empty">？</span>'}<strong>${selectedStrokes[index]?.label || '等待一筆'}</strong></div>`).join('')}</div><div class="spld-stroke-path" aria-label="已完成的筆劃路線">${round.steps.map((_, index) => selectedStrokes[index] ? `<span class="on">${strokeVisual(selectedStrokes[index].label)}</span>` : '<span>○</span>').join('')}</div><p class="spld-stroke-clue">👆 每按一筆，字形路線會亮起；先看方向，再按下一筆。</p><div class="spld-stroke-options">${strokeOptions.map((step) => { const used = selectedStrokes.some((selected) => selected.id === step.id); return `<button type="button" class="spld-stroke-option ${used ? 'used' : ''}" data-stroke="${step.id}" ${used ? 'disabled' : ''} aria-label="選擇第 ${step.id.split('-').at(-1)} 個「${step.label}」筆劃">${strokeVisual(step.label)}<strong>${step.label}</strong></button>`; }).join('')}</div>`;
+      activityMarkup = `<div class="spld-stroke-target"><span>目標字</span><strong>${round.target}</strong><small>${round.steps.length} 筆 · ${round.structure || (roundIndex < 8 ? '基礎字庫' : '預設字庫')}</small></div><p class="spld-lab-prompt">${round.prompt}</p><p class="spld-lab-meaning">${round.meaning}</p><div class="spld-stroke-slots">${round.steps.map((_, index) => `<div class="spld-stroke-slot ${selectedStrokes[index] ? 'filled' : ''}"><b>${index + 1}</b>${selectedStrokes[index] ? strokeVisual(selectedStrokes[index].label) : '<span class="spld-stroke-empty">？</span>'}<strong>${selectedStrokes[index]?.label || '等待一筆'}</strong></div>`).join('')}</div><div class="spld-stroke-path" aria-label="已完成的筆劃路線">${round.steps.map((_, index) => selectedStrokes[index] ? `<span class="on">${strokeVisual(selectedStrokes[index].label)}</span>` : '<span>○</span>').join('')}</div><p class="spld-stroke-clue">👆 每按一筆，字形路線會亮起；先看方向，再按下一筆。</p><div class="spld-stroke-options">${strokeOptions.map((step) => { const used = selectedStrokes.some((selected) => selected.id === step.id); return `<button type="button" class="spld-stroke-option ${used ? 'used' : ''}" data-stroke="${step.id}" ${used ? 'disabled' : ''} aria-label="選擇第 ${step.id.split('-').at(-1)} 個「${step.label}」筆劃">${strokeVisual(step.label)}<strong>${step.label}</strong></button>`; }).join('')}</div>`;
     } else if (active === activities.triple) {
-      activityMarkup = `<div class="spld-triple-scene"><div class="spld-triple-picture-card"><span class="spld-triple-picture" role="img" aria-label="${round.pictureLabel || '圖片提示'}">${round.picture}</span><div><b>看圖：${round.pictureLabel || '生活物件'}</b><small>${round.visualClue || round.meaning}</small></div></div><button type="button" class="spld-triple-listen" id="spldTripleListen">🔊 聽粵語詞語</button><small class="spld-triple-status">圖像線索＋粵語聲音＋正體字詞</small></div><p class="spld-lab-prompt">${round.prompt}</p><div class="spld-spotting-choices">${displayedChoices(round).map((choice, index) => `<button type="button" class="spld-spotting-choice" data-choice="${choice}"><span>${index + 1}</span><strong>${choice}</strong><small>按字形和聲音再核對</small></button>`).join('')}</div>`;
+      activityMarkup = `<div class="spld-triple-scene"><div class="spld-triple-picture-card"><span class="spld-triple-picture" role="img" aria-label="${round.pictureLabel || '圖片提示'}">${round.picture}</span><div><b>看圖：${round.pictureLabel || '生活物件'}</b><small>${round.visualClue || round.meaning}</small></div></div><button type="button" class="spld-triple-listen" id="spldTripleListen" aria-live="polite">🔊 聽粵語詞語</button><small class="spld-triple-status" aria-live="polite">圖像線索＋粵語聲音＋正體字詞</small></div><p class="spld-lab-prompt">${round.prompt}</p><div class="spld-spotting-choices">${displayedChoices(round).map((choice, index) => `<button type="button" class="spld-spotting-choice" data-choice="${choice}"><span>${index + 1}</span><strong>${choice}</strong><small>按字形和聲音再核對</small></button>`).join('')}</div>`;
     } else if (active === activities.rhyme) {
       activityMarkup = `<div class="spld-sound-scene"><span>🎧</span><strong>聽一聽：「${round.listen}」</strong><button type="button" id="spldRhymeListen">🔊 再聽一次</button><small>${round.meaning}</small><em class="spld-rhyme-clue">先聽開頭聲音，再看字形；圖卡只作提示</em></div><p class="spld-lab-prompt">${round.prompt}</p><div class="spld-spotting-choices">${displayedChoices(round).map((choice, index) => `<button type="button" class="spld-spotting-choice spld-rhyme-choice" data-choice="${choice}"><span>${index + 1}</span>${rhymeVisual(choice)}</button>`).join('')}</div>`;
     } else if (active === activities.radical) {
@@ -328,6 +377,10 @@
   }
 
   function bindRound(round) {
+    document.querySelectorAll('.spld-p1-lab button').forEach((button) => {
+      button.addEventListener('pointerdown', () => button.classList.add('is-pressing'));
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach((eventName) => button.addEventListener(eventName, () => button.classList.remove('is-pressing')));
+    });
     document.querySelector('.spld-lab-close')?.addEventListener('click', closeLab);
     document.querySelector('#spldLabRead')?.addEventListener('click', () => speak(`${active.title}。${round.prompt}`));
     document.querySelector('#spldLabHint')?.addEventListener('click', () => { result.hints += 1; feedback(`💡 ${round.hint}`, 'hint'); speak(round.hint); });
@@ -349,7 +402,7 @@
     } else {
       document.querySelectorAll('.spld-spotting-choice, .spld-radical-basket').forEach((button) => button.addEventListener('click', () => checkChoice(button, round)));
       document.querySelector('#spldRhymeListen')?.addEventListener('click', () => speak(round.listen));
-      document.querySelector('#spldTripleListen')?.addEventListener('click', () => speak(round.audio));
+      document.querySelector('#spldTripleListen')?.addEventListener('click', (event) => speakTriple(round, event.currentTarget));
     }
   }
 
@@ -548,7 +601,7 @@
   advancedStyle.textContent = `.spld-sound-scene,.spld-triple-scene{display:flex;flex-direction:column;align-items:center;gap:9px;border-radius:17px;background:#fff;padding:19px;text-align:center}.spld-sound-scene>span{font-size:42px}.spld-sound-scene strong{font-size:23px;color:#3c3261}.spld-sound-scene button,.spld-triple-listen{border:0;border-radius:11px;background:#4f9f91;color:#fff;padding:10px 14px;font-weight:850;cursor:pointer}.spld-sound-scene small,.spld-triple-scene small{padding:5px 9px;border-radius:99px;background:#edf8f5;color:#3e685f}.spld-rhyme-clue{display:block;color:#55736d;font-size:13px;font-style:normal;font-weight:800}.spld-rhyme-choice{gap:7px}.spld-rhyme-card{display:flex;align-items:center;gap:8px}.spld-rhyme-card i{display:inline-grid;place-items:center;width:34px;height:28px;border-radius:9px;background:#e7f5f0;color:#287768;font-size:16px;font-style:normal;font-weight:900;text-transform:uppercase}.spld-rhyme-card b{font-size:35px}.spld-triple-picture-card{display:flex;align-items:center;gap:14px;width:min(460px,100%);padding:12px;border:2px solid #edc2dd;border-radius:16px;background:#fff8fc;text-align:left}.spld-triple-picture{font-size:64px;line-height:1}.spld-triple-picture-card div{display:grid;gap:5px}.spld-triple-picture-card b{color:#82436d;font-size:18px}.spld-triple-picture-card small{padding:0;background:none;color:#6f5969;line-height:1.45}.spld-triple-listen{background:#b06694}.spld-triple-status{font-size:13px}.spld-spotting-choice small{color:#866e7e;font-size:12px;font-weight:750}.spld-stroke-target{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:#fff;box-shadow:0 5px 14px rgba(78,54,147,.08)}.spld-stroke-target span{font-weight:750;color:#6d6385}.spld-stroke-target strong{font-size:42px;color:#3279a3}.spld-stroke-target small{margin-left:auto;color:#5d7c94}.spld-stroke-slots{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:17px 0}.spld-stroke-slot{width:92px;min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px dashed #8bbfd6;border-radius:14px;background:#fff;color:#4a7890}.spld-stroke-slot b{font-size:12px}.spld-stroke-slot strong{font-size:24px}.spld-stroke-slot.filled{border-style:solid;background:#edf9fe}.spld-stroke-options{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}.spld-stroke-glyph{display:inline-flex;align-items:center;justify-content:center;gap:3px;min-width:37px;height:36px;border-radius:10px;background:#eef9fe;color:#2f7799}.spld-stroke-glyph b{font-size:25px;line-height:1}.spld-stroke-glyph i{font-size:12px;font-style:normal;color:#6e9bb0}.spld-stroke-path{display:flex;justify-content:center;gap:8px;margin:10px 0}.spld-stroke-path>span{display:inline-grid;place-items:center;width:42px;height:34px;border-radius:10px;background:#e8e4f3;color:#a49bbd;font-size:19px}.spld-stroke-path>span.on{background:#dff5ed;color:#257b68}.spld-stroke-clue{text-align:center;margin:8px 0 12px;color:#55736d;font-size:14px;font-weight:800}.spld-stroke-option{min-width:92px;min-height:68px;border:2px solid #a9d1e2;border-radius:12px;background:#fff;color:#2f7799;font-size:17px;font-weight:850;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;flex-direction:column}.spld-stroke-option.used{opacity:.42}.spld-stroke-library{position:absolute;inset:16px;padding:22px;border:3px solid #b9a5ef;border-radius:22px;background:#fff;color:#2e2a3d;box-shadow:0 18px 50px rgba(28,20,70,.28);z-index:3;overflow:auto}.spld-stroke-library>div{display:flex;justify-content:space-between;align-items:center}.spld-stroke-library>div strong{font-size:22px;color:#3e326d}.spld-stroke-library>div button{width:44px;height:44px;border:0;border-radius:50%;background:#f2effa;color:#574e74;font-size:25px}.spld-stroke-library p{color:#625d71;line-height:1.5}.spld-stroke-library-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.spld-stroke-library-grid label{display:grid;place-items:center;gap:3px;min-height:86px;border:2px solid #d7cdef;border-radius:13px;background:#faf8ff;color:#493599}.spld-stroke-library-grid input{width:20px;height:20px}.spld-stroke-library-grid strong{font-size:30px}.spld-stroke-library-grid small{color:#70648d}.spld-stroke-library-actions{display:flex;gap:9px;margin-top:14px}.spld-stroke-library-actions button{flex:1;min-height:46px;border:2px solid #b9a5ef;border-radius:12px;background:#faf8ff;color:#493599;font-weight:900}.spld-stroke-library-apply{width:100%;min-height:48px;margin-top:10px;border:0;border-radius:12px;background:#5d48b9;color:#fff;font-weight:900}@media (max-width:620px){.spld-stroke-slot{width:68px;min-height:67px}.spld-stroke-option{min-width:72px;min-height:64px}.spld-stroke-glyph{min-width:32px;height:30px}.spld-stroke-glyph b{font-size:22px}.spld-sound-scene strong{font-size:20px}.spld-triple-picture{font-size:52px}.spld-triple-picture-card{align-items:flex-start}.spld-stroke-library{inset:8px;padding:16px}.spld-stroke-library-grid{grid-template-columns:repeat(2,1fr)}.spld-stroke-library-actions{display:grid;grid-template-columns:1fr}}`;
   document.head.appendChild(advancedStyle);
   const touchTargetStyle = document.createElement('style');
-  touchTargetStyle.textContent = `.spld-p1-lab .spld-lab-close{width:44px;height:44px}.spld-p1-lab .spld-lab-heading{padding-right:52px}.spld-p1-lab .spld-lab-tools button,.spld-p1-lab .spld-lab-result-actions button,.spld-p1-lab .spld-sound-scene button,.spld-p1-lab .spld-triple-listen{min-width:40px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}`;
+  touchTargetStyle.textContent = `.spld-p1-lab .spld-lab-close{width:44px;height:44px}.spld-p1-lab .spld-lab-heading{padding-right:52px}.spld-p1-lab button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}.spld-p1-lab button.is-pressing,.spld-p1-lab button:active{transform:scale(.97);filter:brightness(.96)}.spld-p1-lab .spld-lab-tools button,.spld-p1-lab .spld-lab-result-actions button,.spld-p1-lab .spld-sound-scene button,.spld-p1-lab .spld-triple-listen{min-width:40px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}.spld-p1-lab .spld-spotting-choice,.spld-p1-lab .spld-radical-basket,.spld-p1-lab .spld-stroke-option{min-height:64px}.spld-p1-lab .spld-triple-listen.is-speaking{background:#7d5caa;box-shadow:0 0 0 4px rgba(176,102,148,.18);cursor:wait}.spld-p1-lab .spld-triple-listen:disabled{opacity:1}`;
   document.head.appendChild(touchTargetStyle);
   const radicalStyle = document.createElement('style');
   radicalStyle.textContent = `.spld-radical-target{display:flex;align-items:center;justify-content:center;gap:12px;padding:16px;border-radius:17px;background:#fff}.spld-radical-target>span{font-size:45px}.spld-radical-target strong{font-size:46px;color:#438654}.spld-radical-target small{padding:6px 9px;border-radius:99px;background:#eef8ee;color:#39734a}.spld-radical-baskets{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}.spld-radical-basket{min-height:128px;border:2px solid #abd5ae;border-radius:17px;background:#f7fff6;color:#2d7041;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}.spld-radical-basket>span{font-size:28px}.spld-radical-basket strong{font-size:34px}.spld-radical-basket small{font-size:12px;font-weight:750}@media (max-width:620px){.spld-radical-baskets{grid-template-columns:1fr}.spld-radical-basket{min-height:86px;flex-direction:row}.spld-radical-target{gap:8px}.spld-radical-target strong{font-size:39px}}`;
