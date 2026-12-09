@@ -38,11 +38,23 @@
     socialScript: ['第一次到新地方', '和新同學打招呼', '找休息位置', '帶安心物品', '想知活動多久', '需要禮貌離開', '不確定時找支援', '拆成三小步'],
     sensoryAlert: ['聲音逐漸變大', '燈光不舒服', '出現疲累訊號', '想說需要休息', '感到口渴', '確認離開路線', '找不到方法', '需要提示卡']
   };
+  const promptBanks = {
+    conflictRx: [
+      '兩個人都想先用同一件物品，可以怎樣開始處理？',
+      '感到說話速度變快時，第一步可以怎樣做？',
+      '意見不同但仍然安全，怎樣讓雙方都有機會表達？',
+      '第一個方法未能令雙方滿意，可以怎樣繼續？',
+      '想讓對方知道自己的感受，可以怎樣說？',
+      '對方正在說一點資料時，可以先怎樣回應？',
+      '想減少下一次爭拗，可以和對方一起做甚麼？',
+      '情緒開始升高時，較安全的下一步是甚麼？'
+    ]
+  };
   const makeActivity = (id, icon, title, focus, description, answers, alternatives, hintLead = '先看目前場景') => ({
     id, icon, title, focus, description,
     rounds: answers.map((answer, index) => ({
       scene: `${icon} 情境 ${index + 1}：${sceneBanks[id]?.[index] || '先觀察人物、環境和正在發生的事。'}`,
-      prompt: `${description}。哪一項最符合現在的情境？`,
+      prompt: promptBanks[id]?.[index] || `${description}。哪一項最符合現在的情境？`,
       answer,
       choices: rotate([answer, ...rotate(alternatives, index).slice(0, 3)], index % 4),
       hint: `${hintLead}；先比較四張回應卡的意思，再選最安全、最尊重或最適合的一張。`
