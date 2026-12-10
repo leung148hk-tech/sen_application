@@ -177,14 +177,14 @@
     numberline: {
       icon: '🔢', title: '數字跳格子', description: '在清楚數線上慢慢向前或向後跳，找出答案。', focus: '數感與心理數線', accent: 'blue',
       rounds: [
-        { sentence: '從 2 向前跳 3 格，會到哪個數字？', target: '5', choices: ['5', '3', '6'], hint: '2 之後數 3、4、5，一共向前跳三格。', meaning: '2 ＋ 3', success: '答對了！你跳到 5。' },
-        { sentence: '從 7 向後跳 2 格，會到哪個數字？', target: '5', choices: ['5', '6', '9'], hint: '7 往回數兩格：6、5。', meaning: '7 － 2', success: '答對了！你跳到 5。' },
-        { sentence: '從 4 向前跳 4 格，會到哪個數字？', target: '8', choices: ['8', '7', '9'], hint: '4 之後數 5、6、7、8。', meaning: '4 ＋ 4', success: '答對了！你跳到 8。' },
-        { sentence: '從 9 向後跳 3 格，會到哪個數字？', target: '6', choices: ['6', '7', '12'], hint: '9 往回數 8、7、6。', meaning: '9 － 3', success: '答對了！你跳到 6。' },
-        { sentence: '從 1 向前跳 6 格，會到哪個數字？', target: '7', choices: ['7', '6', '8'], hint: '從 1 後面逐格數到第六格是 7。', meaning: '1 ＋ 6', success: '答對了！你跳到 7。' },
-        { sentence: '從 10 向後跳 4 格，會到哪個數字？', target: '6', choices: ['6', '5', '14'], hint: '10 往回數 9、8、7、6。', meaning: '10 － 4', success: '答對了！你跳到 6。' },
-        { sentence: '從 3 向前跳 5 格，會到哪個數字？', target: '8', choices: ['8', '7', '9'], hint: '3 後面數 4、5、6、7、8。', meaning: '3 ＋ 5', success: '答對了！你跳到 8。' },
-        { sentence: '從 8 向後跳 5 格，會到哪個數字？', target: '3', choices: ['3', '4', '13'], hint: '8 往回數 7、6、5、4、3。', meaning: '8 － 5', success: '答對了！你跳到 3。' }
+        { sentence: '從 2 向前跳 3 格，會到哪個數字？', target: '5', choices: ['5', '3', '6'], hint: '由起點向右逐格跳三次，每跳一格就讀一次數線。', meaning: '2 ＋ 3', success: '答對了！你跳到 5。' },
+        { sentence: '從 7 向後跳 2 格，會到哪個數字？', target: '5', choices: ['5', '6', '9'], hint: '由起點向左逐格跳兩次，不要把起點當成第一格。', meaning: '7 － 2', success: '答對了！你跳到 5。' },
+        { sentence: '從 4 向前跳 4 格，會到哪個數字？', target: '8', choices: ['8', '7', '9'], hint: '向右移動四格；每完成一格，手指便跟着數線前進。', meaning: '4 ＋ 4', success: '答對了！你跳到 8。' },
+        { sentence: '從 9 向後跳 3 格，會到哪個數字？', target: '6', choices: ['6', '7', '12'], hint: '向左移動三格；先指出起點，再逐格向後數。', meaning: '9 － 3', success: '答對了！你跳到 6。' },
+        { sentence: '從 1 向前跳 6 格，會到哪個數字？', target: '7', choices: ['7', '6', '8'], hint: '向右逐格移動六次，可以用手指或小棋子記住走過的格數。', meaning: '1 ＋ 6', success: '答對了！你跳到 7。' },
+        { sentence: '從 10 向後跳 4 格，會到哪個數字？', target: '6', choices: ['6', '5', '14'], hint: '向左逐格移動四次，完成後再讀停留位置。', meaning: '10 － 4', success: '答對了！你跳到 6。' },
+        { sentence: '從 3 向前跳 5 格，會到哪個數字？', target: '8', choices: ['8', '7', '9'], hint: '向右跳五次；可以每完成一跳便輕按一下數線。', meaning: '3 ＋ 5', success: '答對了！你跳到 8。' },
+        { sentence: '從 8 向後跳 5 格，會到哪個數字？', target: '3', choices: ['3', '4', '13'], hint: '向左跳五次；數清楚步數後，才選停留的數字。', meaning: '8 － 5', success: '答對了！你跳到 3。' }
       ]
     },
     sentenceTrain: {
