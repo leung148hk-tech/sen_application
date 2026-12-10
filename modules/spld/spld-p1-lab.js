@@ -138,14 +138,14 @@
     radical: {
       icon: '🧺', title: '部首歸類大作戰', description: '看意思與部件提示，把漢字放進合適的部首籃子。', focus: '部首規律與字義連結', accent: 'green',
       rounds: [
-        { character: '拍', picture: '👏', prompt: '「拍」字和手部動作有關，送到哪個部首籃子？', target: '扌', choices: ['扌', '氵', '艹'], hint: '拍手要用手；「拍」字左邊有提手旁扌。', meaning: '✋ 手部動作字', success: '答對了！「拍」有提手旁，和手部動作有關。' },
-        { character: '河', picture: '🌊', prompt: '「河」字和水有關，送到哪個部首籃子？', target: '氵', choices: ['氵', '扌', '艹'], hint: '河水是水；「河」字左邊有三點水氵。', meaning: '💧 水相關字', success: '答對了！「河」有三點水，和水有關。' },
-        { character: '花', picture: '🌼', prompt: '「花」字和植物有關，送到哪個部首籃子？', target: '艹', choices: ['艹', '扌', '氵'], hint: '花是植物；「花」字上面有草字頭艹。', meaning: '🌱 植物相關字', success: '答對了！「花」有草字頭，和植物有關。' },
-        { character: '晴', picture: '☀️', prompt: '「晴」字和太陽有關，送到哪個部首籃子？', target: '日', choices: ['日', '氵', '扌'], hint: '晴天有太陽；「晴」字左邊有日字旁。', meaning: '☀️ 太陽相關字', success: '答對了！「晴」有日字旁，和太陽有關。' },
-        { character: '林', picture: '🌲', prompt: '「林」字和樹木有關，送到哪個部首籃子？', target: '木', choices: ['木', '艹', '女'], hint: '森林裡有很多樹；「林」字由兩個木組成。', meaning: '🌳 樹木相關字', success: '答對了！「林」有木字，和樹木有關。' },
-        { character: '媽', picture: '👩', prompt: '「媽」字和女性家人有關，送到哪個部首籃子？', target: '女', choices: ['女', '扌', '口'], hint: '媽媽是女性家人；「媽」字左邊有女字旁。', meaning: '👩 女性家人字', success: '答對了！「媽」有女字旁。' },
-        { character: '喝', picture: '🥤', prompt: '「喝」字和嘴巴動作有關，送到哪個部首籃子？', target: '口', choices: ['口', '氵', '日'], hint: '喝水要用嘴巴；「喝」字左邊有口字旁。', meaning: '👄 嘴巴動作字', success: '答對了！「喝」有口字旁。' },
-        { character: '狗', picture: '🐶', prompt: '「狗」字和動物有關，送到哪個部首籃子？', target: '犭', choices: ['犭', '艹', '扌'], hint: '小狗是動物；「狗」字左邊有反犬旁。', meaning: '🐾 動物相關字', success: '答對了！「狗」有反犬旁，和動物有關。' }
+        { character: '拍', picture: '👏', prompt: '「拍」字和手部動作有關，送到哪個部首籃子？', target: '扌', choices: ['扌', '氵', '艹'], hint: '先看動作和圖像，再比較字的左邊部件與三個籃子。', meaning: '✋ 手部動作字', success: '答對了！「拍」有提手旁，和手部動作有關。' },
+        { character: '河', picture: '🌊', prompt: '「河」字和水有關，送到哪個部首籃子？', target: '氵', choices: ['氵', '扌', '艹'], hint: '先找和流動液體有關的線索，再觀察字的左側形狀。', meaning: '💧 水相關字', success: '答對了！「河」有三點水，和水有關。' },
+        { character: '花', picture: '🌼', prompt: '「花」字和植物有關，送到哪個部首籃子？', target: '艹', choices: ['艹', '扌', '氵'], hint: '先看圖和字義，再比較字頂部像不像植物相關部件。', meaning: '🌱 植物相關字', success: '答對了！「花」有草字頭，和植物有關。' },
+        { character: '晴', picture: '☀️', prompt: '「晴」字和太陽有關，送到哪個部首籃子？', target: '日', choices: ['日', '氵', '扌'], hint: '先由天氣圖像找方向，再觀察字左邊的部件與字義是否相配。', meaning: '☀️ 太陽相關字', success: '答對了！「晴」有日字旁，和太陽有關。' },
+        { character: '林', picture: '🌲', prompt: '「林」字和樹木有關，送到哪個部首籃子？', target: '木', choices: ['木', '艹', '女'], hint: '先想像字義中的樹，再看看字內有沒有重複的相關部件。', meaning: '🌳 樹木相關字', success: '答對了！「林」有木字，和樹木有關。' },
+        { character: '媽', picture: '👩', prompt: '「媽」字和女性家人有關，送到哪個部首籃子？', target: '女', choices: ['女', '扌', '口'], hint: '先由人物圖像和字義作判斷，再比較字左邊三個部件的形狀。', meaning: '👩 女性家人字', success: '答對了！「媽」有女字旁。' },
+        { character: '喝', picture: '🥤', prompt: '「喝」字和嘴巴動作有關，送到哪個部首籃子？', target: '口', choices: ['口', '氵', '日'], hint: '先看這個動作要用身體哪個位置，再找相應的字形線索。', meaning: '👄 嘴巴動作字', success: '答對了！「喝」有口字旁。' },
+        { character: '狗', picture: '🐶', prompt: '「狗」字和動物有關，送到哪個部首籃子？', target: '犭', choices: ['犭', '艹', '扌'], hint: '先看動物圖像，再比較字左邊哪個部件帶有動物線索。', meaning: '🐾 動物相關字', success: '答對了！「狗」有反犬旁，和動物有關。' }
       ]
     },
     train: {
