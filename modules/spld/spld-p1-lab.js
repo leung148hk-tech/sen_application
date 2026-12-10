@@ -164,14 +164,14 @@
     semantic: {
       icon: '🏝️', title: '語意分類島', description: '看詞語意思，把它送到合適的分類小島。', focus: '語意網絡與詞彙組織', accent: 'green',
       rounds: [
-        { sentence: '「蘋果」應該送到哪一個分類小島？', target: '水果', choices: ['水果', '動物', '文具'], hint: '蘋果可以吃，是水果。', meaning: '🍎 看意思分類', success: '答對了！蘋果來到水果島。' },
-        { sentence: '「小狗」應該送到哪一個分類小島？', target: '動物', choices: ['動物', '交通工具', '衣服'], hint: '小狗是會走路和叫的動物。', meaning: '🐶 看意思分類', success: '答對了！小狗來到動物島。' },
-        { sentence: '「鉛筆」應該送到哪一個分類小島？', target: '文具', choices: ['文具', '水果', '家具'], hint: '寫字和畫畫會用到鉛筆。', meaning: '✏️ 看意思分類', success: '答對了！鉛筆來到文具島。' },
-        { sentence: '「巴士」應該送到哪一個分類小島？', target: '交通工具', choices: ['交通工具', '植物', '食物'], hint: '巴士可以載人出行。', meaning: '🚌 看意思分類', success: '答對了！巴士來到交通工具島。' },
-        { sentence: '「雨傘」應該送到哪一個分類小島？', target: '日用品', choices: ['日用品', '動物', '水果'], hint: '下雨時可以用雨傘，是生活常用品。', meaning: '☂️ 看意思分類', success: '答對了！雨傘來到日用品島。' },
-        { sentence: '「玫瑰」應該送到哪一個分類小島？', target: '植物', choices: ['植物', '文具', '交通工具'], hint: '玫瑰會生長和開花，是植物。', meaning: '🌹 看意思分類', success: '答對了！玫瑰來到植物島。' },
-        { sentence: '「牛奶」應該送到哪一個分類小島？', target: '飲品', choices: ['飲品', '家具', '衣服'], hint: '牛奶可以喝，是飲品。', meaning: '🥛 看意思分類', success: '答對了！牛奶來到飲品島。' },
-        { sentence: '「外套」應該送到哪一個分類小島？', target: '衣服', choices: ['衣服', '食物', '動物'], hint: '外套穿在身上保暖。', meaning: '🧥 看意思分類', success: '答對了！外套來到衣服島。' }
+        { sentence: '「蘋果」應該送到哪一個分類小島？', target: '水果', choices: ['水果', '動物', '文具'], hint: '想一想：它可以吃，通常由樹上摘下來。', meaning: '🍎 看意思分類', success: '答對了！蘋果來到水果島。' },
+        { sentence: '「小狗」應該送到哪一個分類小島？', target: '動物', choices: ['動物', '交通工具', '衣服'], hint: '想一想：它有四隻腳，會走動和發出叫聲。', meaning: '🐶 看意思分類', success: '答對了！小狗來到動物島。' },
+        { sentence: '「鉛筆」應該送到哪一個分類小島？', target: '文具', choices: ['文具', '水果', '家具'], hint: '想一想：上課時可以用它寫字和畫畫。', meaning: '✏️ 看意思分類', success: '答對了！鉛筆來到文具島。' },
+        { sentence: '「巴士」應該送到哪一個分類小島？', target: '交通工具', choices: ['交通工具', '植物', '食物'], hint: '想一想：它有車輪，可以載人到不同地方。', meaning: '🚌 看意思分類', success: '答對了！巴士來到交通工具島。' },
+        { sentence: '「雨傘」應該送到哪一個分類小島？', target: '日用品', choices: ['日用品', '動物', '水果'], hint: '想一想：天氣下雨時，人們會帶着它遮雨。', meaning: '☂️ 看意思分類', success: '答對了！雨傘來到日用品島。' },
+        { sentence: '「玫瑰」應該送到哪一個分類小島？', target: '植物', choices: ['植物', '文具', '交通工具'], hint: '想一想：它會生根、長葉，還會開出花朵。', meaning: '🌹 看意思分類', success: '答對了！玫瑰來到植物島。' },
+        { sentence: '「牛奶」應該送到哪一個分類小島？', target: '飲品', choices: ['飲品', '家具', '衣服'], hint: '想一想：它是可以倒進杯裏飲用的白色液體。', meaning: '🥛 看意思分類', success: '答對了！牛奶來到飲品島。' },
+        { sentence: '「外套」應該送到哪一個分類小島？', target: '衣服', choices: ['衣服', '食物', '動物'], hint: '想一想：天氣寒冷時，可以穿在身上保暖。', meaning: '🧥 看意思分類', success: '答對了！外套來到衣服島。' }
       ]
     },
     numberline: {
