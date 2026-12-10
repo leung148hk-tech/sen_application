@@ -1,9 +1,13 @@
 import { spawn } from 'node:child_process';
 import { writeFile } from 'node:fs/promises';
+import { pathToFileURL, fileURLToPath } from 'node:url';
+
+const repoRoot = fileURLToPath(new URL('../', import.meta.url));
+const repoFileUrl = pathToFileURL(repoRoot).href;
 
 const port = 9479;
-const reportPath = '/home/ubuntu/sen_application/ADHD_RUNTIME_DUPLICITY_AUDIT_20260824.json';
-const url = 'file:///home/ubuntu/sen_application/index.html?adhdRuntimeDuplicateAudit=20260824';
+const reportPath = `${repoRoot}/ADHD_RUNTIME_DUPLICITY_AUDIT_20260824.json`;
+const url = `${repoFileUrl}/index.html?adhdRuntimeDuplicateAudit=20260824`;
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const chrome = spawn('chromium', ['--headless', '--no-sandbox', '--disable-gpu', '--allow-file-access-from-files', `--remote-debugging-port=${port}`, '--user-data-dir=/tmp/adhd-runtime-duplicate-audit', 'about:blank'], { stdio: 'ignore' });
 

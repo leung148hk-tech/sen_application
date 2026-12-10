@@ -1,9 +1,13 @@
 import { spawn } from 'node:child_process';
 import { writeFile } from 'node:fs/promises';
+import { pathToFileURL, fileURLToPath } from 'node:url';
+
+const repoRoot = fileURLToPath(new URL('../', import.meta.url));
+const repoFileUrl = pathToFileURL(repoRoot).href;
 
 const port = 9371;
-const baseUrl = process.env.SEN_AUDIT_URL || 'file:///home/ubuntu/sen_application/index.html';
-const reportPath = '/home/ubuntu/sen_application/ebd-mi-p1-lab-audit.json';
+const baseUrl = process.env.SEN_AUDIT_URL || `${repoFileUrl}/index.html`;
+const reportPath = `${repoRoot}/ebd-mi-p1-lab-audit.json`;
 const activities = {
   lower: { ebd: ['ebd-cool', 'ebd-stop', 'ebd-rhythm', 'ebd-tidy'], mi: ['mi-bubble', 'mi-safe', 'mi-calm', 'mi-breath'] },
   upper: { ebd: ['ebd-emotion-clue', 'ebd-pause-plan', 'ebd-repair-choice', 'ebd-classroom-reset'], mi: ['mi-weather-map', 'mi-support-menu', 'mi-thought-cloud', 'mi-small-step-route'] },

@@ -1,10 +1,13 @@
 import { spawn } from 'node:child_process';
 import { writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { pathToFileURL, fileURLToPath } from 'node:url';
+
+const repoRoot = fileURLToPath(new URL('../', import.meta.url));
+const repoFileUrl = pathToFileURL(repoRoot).href;
 
 const port = 9388;
-const reportPath = '/home/ubuntu/sen_application/practical-literacy-audit.json';
+const reportPath = `${repoRoot}/practical-literacy-audit.json`;
 const baseUrl = pathToFileURL(resolve('index.html')).href;
 const stages = ['lower', 'upper', 'junior', 'senior'];
 const packs = { finance: { label: '日常金錢與消費決策', expectedContext: '虛構消費情境', stages }, body: { label: '身體訊號、休息與日常健康溝通', expectedContext: '虛構日常健康溝通情境', stages }, study: { label: '學習工具與考試調適自我管理', expectedContext: '虛構學習工具與調適情境', stages: ['upper', 'junior', 'senior'] }, community: { label: '家庭與社區責任小任務', expectedContext: '虛構家庭與社區情境', stages: ['lower', 'upper', 'junior'] } };

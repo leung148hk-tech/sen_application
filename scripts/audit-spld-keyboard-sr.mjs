@@ -1,8 +1,12 @@
 import { spawn } from 'node:child_process';
 import { writeFile } from 'node:fs/promises';
+import { pathToFileURL, fileURLToPath } from 'node:url';
+
+const repoRoot = fileURLToPath(new URL('../', import.meta.url));
+const repoFileUrl = pathToFileURL(repoRoot).href;
 
 const port = 9348;
-const reportPath = '/home/ubuntu/sen_application/spld-keyboard-sr-audit.json';
+const reportPath = `${repoRoot}/spld-keyboard-sr-audit.json`;
 const audits = [
   { label: '初中 S1–S3', stage: 'S1%E2%80%93S3', namespace: 's1', cardSelector: '[data-spld-s1-activity]', labSelector: '.spld-s1-lab', feedback: '#spldS1Feedback', hint: '#spldS1Hint', read: '#spldS1Read', playSelector: '.spld-s1-play-area button' },
   { label: '高中 S4–S6', stage: 'S4%E2%80%93S6', namespace: 's4', cardSelector: '[data-spld-s4-activity]', labSelector: '.spld-s4-lab', feedback: '#spldS4Feedback', hint: '#spldS4Hint', read: '#spldS4Read', playSelector: '[data-s4-choice]' },

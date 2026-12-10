@@ -1,9 +1,13 @@
 import { spawn } from 'node:child_process';
 import { writeFile } from 'node:fs/promises';
+import { pathToFileURL, fileURLToPath } from 'node:url';
+
+const repoRoot = fileURLToPath(new URL('../', import.meta.url));
+const repoFileUrl = pathToFileURL(repoRoot).href;
 
 const port = 9332;
-const pageUrl = 'file:///home/ubuntu/sen_application/index.html?senType=SpLD&stageLevel=S4%E2%80%93S6&mobileAudit=senior';
-const screenshotPath = '/home/ubuntu/sen_application/s4-mobile-polysemy-lab.png';
+const pageUrl = `${repoFileUrl}/index.html?senType=SpLD&stageLevel=S4%E2%80%93S6&mobileAudit=senior`;
+const screenshotPath = `${repoRoot}/s4-mobile-polysemy-lab.png`;
 const chrome = spawn('chromium', ['--headless', '--no-sandbox', '--disable-gpu', `--remote-debugging-port=${port}`, '--user-data-dir=/tmp/sen-s4-mobile-cdp', '--window-size=375,812', 'about:blank'], { stdio: 'ignore' });
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 

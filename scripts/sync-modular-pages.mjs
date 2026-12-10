@@ -1,9 +1,10 @@
 import { execFileSync } from 'node:child_process';
 import { readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
 
-const repository = 'leung-tech/sen_application';
+const repository = 'leung148hk-tech/sen_application';
 const branch = 'main';
-const root = '/home/ubuntu/sen_application';
+const root = fileURLToPath(new URL('../', import.meta.url));
 const files = [
   'index.html', 'MODULAR_HTML_GUIDE.md',
   'assets/css/sen-ui.css', 'assets/js/sen-app.js',

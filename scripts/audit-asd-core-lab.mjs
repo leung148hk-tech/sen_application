@@ -1,9 +1,13 @@
 import { spawn } from 'node:child_process';
 import { writeFile } from 'node:fs/promises';
+import { pathToFileURL, fileURLToPath } from 'node:url';
+
+const repoRoot = fileURLToPath(new URL('../', import.meta.url));
+const repoFileUrl = pathToFileURL(repoRoot).href;
 
 const port = 9361;
-const reportPath = '/home/ubuntu/sen_application/asd-core-lab-audit.json';
-const baseUrl = 'file:///home/ubuntu/sen_application/index.html';
+const reportPath = `${repoRoot}/asd-core-lab-audit.json`;
+const baseUrl = `${repoFileUrl}/index.html`;
 const stages = ['lower', 'upper', 'junior', 'senior'];
 const games = ['emotion', 'story', 'joint', 'visual', 'sensory'];
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));

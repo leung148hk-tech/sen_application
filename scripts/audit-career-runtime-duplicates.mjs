@@ -1,8 +1,12 @@
 import fs from 'node:fs';
 import vm from 'node:vm';
 import { writeFile } from 'node:fs/promises';
+import { pathToFileURL, fileURLToPath } from 'node:url';
 
-const reportPath = '/home/ubuntu/sen_application/CAREER_RUNTIME_DUPLICITY_AUDIT_20260824.json';
+const repoRoot = fileURLToPath(new URL('../', import.meta.url));
+const repoFileUrl = pathToFileURL(repoRoot).href;
+
+const reportPath = `${repoRoot}/CAREER_RUNTIME_DUPLICITY_AUDIT_20260824.json`;
 const context = { window: {}, document: {}, console, setTimeout, clearTimeout };
 context.window.window = context.window;
 vm.createContext(context);

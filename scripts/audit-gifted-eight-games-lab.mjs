@@ -1,9 +1,13 @@
 import { spawn } from 'node:child_process';
 import { writeFile } from 'node:fs/promises';
+import { pathToFileURL, fileURLToPath } from 'node:url';
+
+const repoRoot = fileURLToPath(new URL('../', import.meta.url));
+const repoFileUrl = pathToFileURL(repoRoot).href;
 
 const port = 9394;
-const baseUrl = process.env.SEN_AUDIT_URL || 'file:///home/ubuntu/sen_application/index.html';
-const reportPath = '/home/ubuntu/sen_application/gifted-eight-games-lab-audit.json';
+const baseUrl = process.env.SEN_AUDIT_URL || `${repoFileUrl}/index.html`;
+const reportPath = `${repoRoot}/gifted-eight-games-lab-audit.json`;
 const activities = { lower: ['flex-castle', 'selective-listening'], upper: ['viewpoint-studio', 'rule-sandbox'], junior: ['perspective-toolkit', 'tone-workbench'], senior: ['achievement-map', 'values-sandbox'] };
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const chrome = spawn('chromium', ['--headless', '--no-sandbox', '--disable-gpu', `--remote-debugging-port=${port}`, '--user-data-dir=/tmp/gifted-eight-audit', 'about:blank'], { stdio: 'ignore' });

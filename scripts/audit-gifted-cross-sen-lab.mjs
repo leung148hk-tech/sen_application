@@ -1,9 +1,13 @@
 import { spawn } from 'node:child_process';
 import { writeFile } from 'node:fs/promises';
+import { pathToFileURL, fileURLToPath } from 'node:url';
+
+const repoRoot = fileURLToPath(new URL('../', import.meta.url));
+const repoFileUrl = pathToFileURL(repoRoot).href;
 
 const port = 9386;
-const baseUrl = process.env.SEN_AUDIT_URL || 'file:///home/ubuntu/sen_application/index.html';
-const reportPath = '/home/ubuntu/sen_application/gifted-cross-sen-lab-audit.json';
+const baseUrl = process.env.SEN_AUDIT_URL || `${repoFileUrl}/index.html`;
+const reportPath = `${repoRoot}/gifted-cross-sen-lab-audit.json`;
 const activities = {
   lower: ['quiet-lab', 'concept-blocks'],
   upper: ['case-workshop', 'memory-map'],

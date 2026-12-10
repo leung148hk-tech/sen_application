@@ -1,10 +1,14 @@
 import { spawn } from 'node:child_process';
 import { mkdir, writeFile } from 'node:fs/promises';
+import { pathToFileURL, fileURLToPath } from 'node:url';
+
+const repoRoot = fileURLToPath(new URL('../', import.meta.url));
+const repoFileUrl = pathToFileURL(repoRoot).href;
 
 const port = 9335;
-const outputPath = '/home/ubuntu/sen_application/sen-layout-audit.json';
-const screenshotDir = '/home/ubuntu/sen_application/layout-audit-screenshots';
-const baseUrl = 'file:///home/ubuntu/sen_application/index.html';
+const outputPath = `${repoRoot}/sen-layout-audit.json`;
+const screenshotDir = `${repoRoot}/layout-audit-screenshots`;
+const baseUrl = `${repoFileUrl}/index.html`;
 const viewports = [{ name: 'desktop', width: 1280, height: 720 }, { name: 'tablet', width: 768, height: 1024 }, { name: 'mobile', width: 375, height: 812 }];
 const routes = ['SpLD', 'ID', 'ASD', 'ADHD', 'EBD', 'Giftedness', 'HI', 'SLI', 'MI'].flatMap((senType) => ['P1–P3', 'P4–P6', 'S1–S3', 'S4–S6'].map((stageLevel) => ({ senType, stageLevel })));
 const showcases = new Map([['desktop', { senType: 'SpLD', stageLevel: 'S4–S6' }], ['tablet', { senType: 'ASD', stageLevel: 'S1–S3' }], ['mobile', { senType: 'SpLD', stageLevel: 'S1–S3' }]]);
@@ -38,13 +42,13 @@ try {
     for (const route of routes) {
       const params = new URLSearchParams(route);
       await client.call('Page.navigate', { url: `${baseUrl}?${params}` });
-      await sleep(280);
+      await sleep(650);
       const measure = await client.call('Runtime.evaluate', { expression: `(() => {
         const visible = (element) => { const style = getComputedStyle(element); const rect = element.getBoundingClientRect(); return style.display !== 'none' && style.visibility !== 'hidden' && rect.width > 0 && rect.height > 0; };
-        const cards = [...document.querySelectorAll('.game-card')].filter(visible);
+        const cards = [...document.querySelectorAll('.game-card, .spld-primary-lab-launch')].filter(visible);
         const pathwayCards = [...document.querySelectorAll('.pathway-card')].filter(visible);
         const measurements = cards.map((card) => { const rect = card.getBoundingClientRect(); return { width: Math.round(rect.width), height: Math.round(rect.height), left: Math.round(rect.left), right: Math.round(rect.right) }; });
-        const directControls = [...document.querySelectorAll('.game-card, .pathway-card, .lesson-mode-toggle, #projectorButton, #fullscreenButton')].filter(visible).map((element) => { const rect = element.getBoundingClientRect(); return { width: Math.round(rect.width), height: Math.round(rect.height) }; });
+        const directControls = [...document.querySelectorAll('.game-card, .spld-primary-lab-launch, .pathway-card, .lesson-mode-toggle, #projectorButton, #fullscreenButton')].filter(visible).map((element) => { const rect = element.getBoundingClientRect(); return { width: Math.round(rect.width), height: Math.round(rect.height) }; });
         return { scrollWidth: document.documentElement.scrollWidth, viewportWidth: innerWidth, horizontalOverflow: document.documentElement.scrollWidth > innerWidth, cardCount: cards.length, pathwayCardCount: pathwayCards.length, cardsWithinViewportWidth: measurements.every((card) => card.left >= 0 && card.right <= innerWidth), minGameCardWidth: measurements.length ? Math.min(...measurements.map((card) => card.width)) : 0, minGameCardHeight: measurements.length ? Math.min(...measurements.map((card) => card.height)) : 0, minPrimaryTargetWidth: directControls.length ? Math.min(...directControls.map((target) => target.width)) : 0, minPrimaryTargetHeight: directControls.length ? Math.min(...directControls.map((target) => target.height)) : 0 };
       })()`, returnByValue: true });
       results.push({ viewport: viewport.name, route, ...measure.result.value });

@@ -1,10 +1,13 @@
 import { spawn } from 'node:child_process';
 import { writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { pathToFileURL, fileURLToPath } from 'node:url';
+
+const repoRoot = fileURLToPath(new URL('../', import.meta.url));
+const repoFileUrl = pathToFileURL(repoRoot).href;
 
 const port = 9387;
-const reportPath = '/home/ubuntu/sen_application/p1-safety-transition-audit.json';
+const reportPath = `${repoRoot}/p1-safety-transition-audit.json`;
 const baseUrl = pathToFileURL(resolve('index.html')).href;
 const stages = ['lower', 'upper', 'junior', 'senior'];
 const topics = ['digital', 'change', 'advocate', 'repair'];

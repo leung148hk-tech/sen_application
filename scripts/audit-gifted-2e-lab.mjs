@@ -1,9 +1,13 @@
 import { spawn } from 'node:child_process';
 import { writeFile } from 'node:fs/promises';
+import { pathToFileURL, fileURLToPath } from 'node:url';
+
+const repoRoot = fileURLToPath(new URL('../', import.meta.url));
+const repoFileUrl = pathToFileURL(repoRoot).href;
 
 const port = 9384;
-const baseUrl = process.env.SEN_AUDIT_URL || 'file:///home/ubuntu/sen_application/index.html';
-const reportPath = '/home/ubuntu/sen_application/gifted-2e-lab-audit.json';
+const baseUrl = process.env.SEN_AUDIT_URL || `${repoFileUrl}/index.html`;
+const reportPath = `${repoRoot}/gifted-2e-lab-audit.json`;
 const activities = { lower: 'flex-puzzle', upper: 'space-clues', junior: 'team-command', senior: 'values-sandbox' };
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const chrome = spawn('chromium', ['--headless', '--no-sandbox', '--disable-gpu', `--remote-debugging-port=${port}`, '--user-data-dir=/tmp/gifted-2e-audit', 'about:blank'], { stdio: 'ignore' });

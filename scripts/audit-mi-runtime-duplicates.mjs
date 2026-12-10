@@ -1,9 +1,13 @@
 import fs from 'node:fs';
 import vm from 'node:vm';
 import { writeFile } from 'node:fs/promises';
+import { pathToFileURL, fileURLToPath } from 'node:url';
+
+const repoRoot = fileURLToPath(new URL('../', import.meta.url));
+const repoFileUrl = pathToFileURL(repoRoot).href;
 
 const root = new URL('..', import.meta.url);
-const reportPath = '/home/ubuntu/sen_application/MI_RUNTIME_DUPLICITY_AUDIT_20260824.json';
+const reportPath = `${repoRoot}/MI_RUNTIME_DUPLICITY_AUDIT_20260824.json`;
 const context = { window: {}, document: {}, console, setTimeout, clearTimeout };
 context.window.window = context.window;
 vm.createContext(context);

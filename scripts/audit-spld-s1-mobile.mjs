@@ -1,9 +1,13 @@
 import { spawn } from 'node:child_process';
 import { writeFile } from 'node:fs/promises';
+import { pathToFileURL, fileURLToPath } from 'node:url';
+
+const repoRoot = fileURLToPath(new URL('../', import.meta.url));
+const repoFileUrl = pathToFileURL(repoRoot).href;
 
 const port = 9331;
 const pageUrl = 'https://leung-tech.github.io/sen_application/index.html?senType=SpLD&stageLevel=S1%E2%80%93S3&mobileAudit=interaction';
-const screenshotPath = '/home/ubuntu/sen_application/s1-mobile-connector-lab.png';
+const screenshotPath = `${repoRoot}/s1-mobile-connector-lab.png`;
 const chrome = spawn('chromium', [
   '--headless', '--no-sandbox', '--disable-gpu', `--remote-debugging-port=${port}`,
   '--user-data-dir=/tmp/sen-s1-mobile-cdp', '--window-size=375,812', 'about:blank'

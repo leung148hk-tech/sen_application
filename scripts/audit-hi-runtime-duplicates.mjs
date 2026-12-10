@@ -1,8 +1,12 @@
 import fs from 'node:fs';
 import vm from 'node:vm';
 import { writeFile } from 'node:fs/promises';
+import { pathToFileURL, fileURLToPath } from 'node:url';
 
-const reportPath = '/home/ubuntu/sen_application/HI_RUNTIME_DUPLICITY_AUDIT_20260824.json';
+const repoRoot = fileURLToPath(new URL('../', import.meta.url));
+const repoFileUrl = pathToFileURL(repoRoot).href;
+
+const reportPath = `${repoRoot}/HI_RUNTIME_DUPLICITY_AUDIT_20260824.json`;
 globalThis.window = {};
 const source = fs.readFileSync(new URL('../modules/hi/hi-eight-games-lab.js', import.meta.url), 'utf8');
 vm.runInThisContext(source, { filename: 'hi-eight-games-lab.js' });

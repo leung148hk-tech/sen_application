@@ -1,8 +1,12 @@
 import fs from 'node:fs';
 import vm from 'node:vm';
 import { writeFile } from 'node:fs/promises';
+import { pathToFileURL, fileURLToPath } from 'node:url';
 
-const reportPath = '/home/ubuntu/sen_application/LIFE_RUNTIME_DUPLICITY_AUDIT_20260824.json';
+const repoRoot = fileURLToPath(new URL('../', import.meta.url));
+const repoFileUrl = pathToFileURL(repoRoot).href;
+
+const reportPath = `${repoRoot}/LIFE_RUNTIME_DUPLICITY_AUDIT_20260824.json`;
 const source = fs.readFileSync(new URL('../assets/js/sen-app.js', import.meta.url), 'utf8');
 const cutoff = source.indexOf('      const spldTraining =');
 if (cutoff < 0) throw new Error('找不到一般生活技能題庫定義終點');

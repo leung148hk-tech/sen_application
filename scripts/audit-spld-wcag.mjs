@@ -1,9 +1,13 @@
 import { spawn } from 'node:child_process';
 import { writeFile } from 'node:fs/promises';
+import { pathToFileURL, fileURLToPath } from 'node:url';
+
+const repoRoot = fileURLToPath(new URL('../', import.meta.url));
+const repoFileUrl = pathToFileURL(repoRoot).href;
 
 const port = 9337;
-const pageUrl = 'file:///home/ubuntu/sen_application/index.html?senType=SpLD&stageLevel=S1%E2%80%93S3';
-const outputPath = '/home/ubuntu/sen_application/spld-wcag-audit.json';
+const pageUrl = `${repoFileUrl}/index.html?senType=SpLD&stageLevel=S1%E2%80%93S3`;
+const outputPath = `${repoRoot}/spld-wcag-audit.json`;
 const chrome = spawn('chromium', ['--headless', '--no-sandbox', '--disable-gpu', `--remote-debugging-port=${port}`, '--user-data-dir=/tmp/spld-wcag-audit-cdp', '--window-size=1280,720', 'about:blank'], { stdio: 'ignore' });
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -52,8 +56,8 @@ try {
   const client = await connect(await targetUrl());
   await client.call('Page.enable');
   const checks = [
-    { lab: '初中 S1–S3', route: 'file:///home/ubuntu/sen_application/index.html?senType=SpLD&stageLevel=S1%E2%80%93S3', trigger: '[data-spld-s1-activity]', selector: '.spld-s1-lab', feedback: '#spldS1Feedback' },
-    { lab: '高中 S4–S6', route: 'file:///home/ubuntu/sen_application/index.html?senType=SpLD&stageLevel=S4%E2%80%93S6', trigger: '[data-spld-s4-activity]', selector: '.spld-s4-lab', feedback: '#spldS4Feedback' }
+    { lab: '初中 S1–S3', route: `${repoFileUrl}/index.html?senType=SpLD&stageLevel=S1%E2%80%93S3`, trigger: '[data-spld-s1-activity]', selector: '.spld-s1-lab', feedback: '#spldS1Feedback' },
+    { lab: '高中 S4–S6', route: `${repoFileUrl}/index.html?senType=SpLD&stageLevel=S4%E2%80%93S6`, trigger: '[data-spld-s4-activity]', selector: '.spld-s4-lab', feedback: '#spldS4Feedback' }
   ];
   const results = [];
   for (const check of checks) {

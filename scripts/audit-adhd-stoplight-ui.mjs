@@ -1,9 +1,13 @@
 import { spawn } from 'node:child_process';
 import { writeFile } from 'node:fs/promises';
+import { pathToFileURL, fileURLToPath } from 'node:url';
+
+const repoRoot = fileURLToPath(new URL('../', import.meta.url));
+const repoFileUrl = pathToFileURL(repoRoot).href;
 
 const port = 9480;
-const reportPath = '/home/ubuntu/sen_application/ADHD_STOPLIGHT_UI_AUDIT_20260824.json';
-const url = 'file:///home/ubuntu/sen_application/index.html?adhdStoplightUiAudit=20260824';
+const reportPath = `${repoRoot}/ADHD_STOPLIGHT_UI_AUDIT_20260824.json`;
+const url = `${repoFileUrl}/index.html?adhdStoplightUiAudit=20260824`;
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const chrome = spawn('chromium', ['--headless', '--no-sandbox', '--disable-gpu', '--allow-file-access-from-files', `--remote-debugging-port=${port}`, '--user-data-dir=/tmp/adhd-stoplight-ui-audit', 'about:blank'], { stdio: 'ignore' });
 

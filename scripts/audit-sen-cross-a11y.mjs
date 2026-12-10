@@ -1,10 +1,13 @@
 import { spawn } from 'node:child_process';
 import { writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { pathToFileURL, fileURLToPath } from 'node:url';
+
+const repoRoot = fileURLToPath(new URL('../', import.meta.url));
+const repoFileUrl = pathToFileURL(repoRoot).href;
 
 const port = 9353;
-const reportPath = '/home/ubuntu/sen_application/sen-cross-a11y-audit.json';
+const reportPath = `${repoRoot}/sen-cross-a11y-audit.json`;
 const baseUrl = process.env.SEN_AUDIT_URL || pathToFileURL(resolve('index.html')).href;
 const browserProfile = `/tmp/sen-cross-a11y-audit-${Date.now()}`;
 const pathways = [

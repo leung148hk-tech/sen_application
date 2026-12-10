@@ -1,9 +1,13 @@
 import { spawn } from 'node:child_process';
 import { writeFile } from 'node:fs/promises';
+import { pathToFileURL, fileURLToPath } from 'node:url';
+
+const repoRoot = fileURLToPath(new URL('../', import.meta.url));
+const repoFileUrl = pathToFileURL(repoRoot).href;
 
 const port = 9389;
-const reportPath = '/home/ubuntu/sen_application/spld-p4-mobile-interaction-audit.json';
-const pageUrl = process.env.SEN_AUDIT_URL || 'file:///home/ubuntu/sen_application/index.html?senAudit=p4-mobile';
+const reportPath = `${repoRoot}/spld-p4-mobile-interaction-audit.json`;
+const pageUrl = process.env.SEN_AUDIT_URL || `${repoFileUrl}/index.html?senAudit=p4-mobile`;
 const chrome = spawn('chromium', ['--headless', '--no-sandbox', '--disable-gpu', `--remote-debugging-port=${port}`, '--user-data-dir=/tmp/sen-p4-mobile-cdp', '--window-size=375,812', 'about:blank'], { stdio: 'ignore' });
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 

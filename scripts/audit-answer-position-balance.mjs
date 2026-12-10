@@ -1,7 +1,11 @@
 import { spawn } from 'node:child_process';
+import { pathToFileURL, fileURLToPath } from 'node:url';
+
+const repoRoot = fileURLToPath(new URL('../', import.meta.url));
+const repoFileUrl = pathToFileURL(repoRoot).href;
 
 const port = 9446;
-const baseUrl = process.env.SEN_AUDIT_URL || 'file:///home/ubuntu/sen_application/index.html';
+const baseUrl = process.env.SEN_AUDIT_URL || `${repoFileUrl}/index.html`;
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const chrome = spawn('chromium', ['--headless', '--no-sandbox', '--disable-gpu', `--remote-debugging-port=${port}`, `--user-data-dir=/tmp/sen-answer-balance-${Date.now()}`, 'about:blank'], { stdio: 'ignore' });
 
