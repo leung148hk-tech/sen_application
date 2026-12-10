@@ -1,4 +1,5 @@
 import { spawn } from 'node:child_process';
+import { readFile } from 'node:fs/promises';
 import { writeFile } from 'node:fs/promises';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 
@@ -7,6 +8,7 @@ const repoFileUrl = pathToFileURL(repoRoot).href;
 
 const port = 9398;
 const reportPath = `${repoRoot}/sli-eight-games-lab-audit.json`;
+const sourceText = await readFile(`${repoRoot}/modules/sli/sli-eight-games-lab.js`, 'utf8');
 const baseUrl = process.env.SEN_AUDIT_URL || `${repoFileUrl}/index.html`;
 const stages = {
   lower: ['tone-park', 'cause-workshop'],
@@ -96,6 +98,7 @@ try {
   games.forEach((report)=>{const {ready,initial,interaction}=report; if(!ready?.dialog||ready.role!=='dialog'||ready.modal!=='true'||ready.steps!==3||!ready.start.includes('我準備好了')||!ready.status.includes('準備時間')||!ready.focusInside) failures.push(`${report.stage} ${report.game}：教師準備頁、對話框語意或焦點管理不完整。`); if(!initial?.dialog||initial.status.role!=='status'||initial.status.live!=='polite'||initial.status.atomic!=='true'||initial.progress.role!=='progressbar'||!initial.progress.now||!initial.progress.min||!initial.progress.max||!initial.support||!initial.noMicrophone) failures.push(`${report.stage} ${report.game}：狀態訊息、進度列、低壓工具或無咪高峰公開規格不完整。`); if(sequenceGames.has(report.game)&&(!initial.sequence.pieces.length||!initial.sequence.pieces.every((item)=>item.draggable)||initial.sequence.slots<2||!interaction.drag)) failures.push(`${report.stage} ${report.game}：拖拉／點選句卡或落點不完整。`); if(!sequenceGames.has(report.game)&&(!initial.sequence.choices||!interaction.feedback)) failures.push(`${report.stage} ${report.game}：選項互動或動態回饋不完整。`); if(!interaction.feedback) failures.push(`${report.stage} ${report.game}：未產生互動回饋。`);});
   if(!keyboard.tabWrap||!keyboard.shiftWrap||!keyboard.closed||!keyboard.restored) failures.push('SLI 八項活動：Tab 焦點循環、Escape 或焦點回復不完整。');
   if(mobile.loadFailure||mobile.overflow||mobile.narrow.length||mobile.slots.some((item)=>item.width<40||item.height<40)) failures.push('SLI 八項活動：375px 手機版未載入、有橫向溢出或不足 40px 的控制／落點。');
+  if (/答案是|可先選「/.test(sourceText)) failures.push('SLI 八項活動：提示包含直接答案字句。');
   const output={standard:'SLI eight safe classroom games: ready screen, no microphone capture, semantics, interaction, keyboard, reduced-motion intent and 375px audit',baseUrl,menus,games,keyboard,mobile,ax:{dialogs:ax.nodes.filter((node)=>node.role?.value==='dialog').length,statuses:ax.nodes.filter((node)=>node.role?.value==='status').length,progressbars:ax.nodes.filter((node)=>node.role?.value==='progressbar').length},failureCount:failures.length,failures};
   await writeFile(reportPath,`${JSON.stringify(output,null,2)}\n`); console.log(JSON.stringify({stages:menus.length,games:games.length,failureCount:failures.length,failures},null,2)); client.close();
 } finally { chrome.kill('SIGTERM'); }

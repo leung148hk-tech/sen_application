@@ -6,7 +6,7 @@ const repoRoot = fileURLToPath(new URL('../', import.meta.url));
 const repoFileUrl = pathToFileURL(repoRoot).href;
 
 const port = 9331;
-const pageUrl = 'https://leung-tech.github.io/sen_application/index.html?senType=SpLD&stageLevel=S1%E2%80%93S3&mobileAudit=interaction';
+const pageUrl = 'https://leung148hk-tech.github.io/sen_application/index.html?senType=SpLD&stageLevel=S1%E2%80%93S3&mobileAudit=interaction';
 const screenshotPath = `${repoRoot}/s1-mobile-connector-lab.png`;
 const chrome = spawn('chromium', [
   '--headless', '--no-sandbox', '--disable-gpu', `--remote-debugging-port=${port}`,
