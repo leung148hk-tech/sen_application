@@ -97,14 +97,14 @@
     rhyme: {
       icon: '🔊', title: '聲韻密碼鎖', description: '聽一聽，找出第一個聲音相同的字。', focus: '聲韻覺識', accent: 'teal',
       rounds: [
-        { listen: '花', prompt: '聽「花」，找第一個聲音一樣的字。', target: '火', choices: ['火', '馬', '書'], hint: '慢慢讀：花 faa、火 fo，兩個字都以 f 聲開始。', meaning: '👂 先聽第一個聲音', success: '「花」和「火」的第一個聲音一樣。' },
-        { listen: '高', prompt: '聽「高」，找第一個聲音一樣的字。', target: '歌', choices: ['歌', '花', '書'], hint: '慢慢讀：高 gou、歌 go，兩個字都以 g 聲開始。', meaning: '👂 先聽第一個聲音', success: '「高」和「歌」的第一個聲音一樣。' },
-        { listen: '米', prompt: '聽「米」，找第一個聲音一樣的字。', target: '馬', choices: ['馬', '花', '書'], hint: '慢慢讀：米 mai、馬 maa，兩個字都以 m 聲開始。', meaning: '👂 先聽第一個聲音', success: '「米」和「馬」的第一個聲音一樣。' },
-        { listen: '書', prompt: '聽「書」，找第一個聲音一樣的字。', target: '水', choices: ['水', '馬', '花'], hint: '慢慢讀：書 syu、水 seoi，兩個字都以 s 聲開始。', meaning: '👂 先聽第一個聲音', success: '「書」和「水」的第一個聲音一樣。' },
-        { listen: '東', prompt: '聽「東」，找第一個聲音一樣的字。', target: '多', choices: ['多', '花', '書'], hint: '慢慢讀：東 dung、多 do，兩個字都以 d 聲開始。', meaning: '👂 先聽第一個聲音', success: '「東」和「多」的第一個聲音一樣。' },
-        { listen: '風', prompt: '聽「風」，找第一個聲音一樣的字。', target: '飛', choices: ['飛', '馬', '書'], hint: '慢慢讀：風 fung、飛 fei，兩個字都以 f 聲開始。', meaning: '👂 先聽第一個聲音', success: '「風」和「飛」的第一個聲音一樣。' },
-        { listen: '手', prompt: '聽「手」，找第一個聲音一樣的字。', target: '山', choices: ['山', '花', '馬'], hint: '慢慢讀：手 sau、山 saan，兩個字都以 s 聲開始。', meaning: '👂 先聽第一個聲音', success: '「手」和「山」的第一個聲音一樣。' },
-        { listen: '口', prompt: '聽「口」，找第一個聲音一樣的字。', target: '海', choices: ['海', '花', '書'], hint: '慢慢讀：口 hau、海 hoi，兩個字都以 h 聲開始。', meaning: '👂 先聽第一個聲音', success: '「口」和「海」的第一個聲音一樣。' }
+        { listen: '花', prompt: '聽「花」，找第一個聲音一樣的字。', target: '火', choices: ['火', '馬', '書'], hint: '按朗讀後，先比較每個選項開頭的聲音；可以慢讀第一下再重聽。', meaning: '👂 先聽第一個聲音', success: '「花」和「火」的第一個聲音一樣。' },
+        { listen: '高', prompt: '聽「高」，找第一個聲音一樣的字。', target: '歌', choices: ['歌', '花', '書'], hint: '不要急着看字形；逐個聽選項的開頭，再找聲音家族。', meaning: '👂 先聽第一個聲音', success: '「高」和「歌」的第一個聲音一樣。' },
+        { listen: '米', prompt: '聽「米」，找第一個聲音一樣的字。', target: '馬', choices: ['馬', '花', '書'], hint: '把參考字和每個選項都慢慢讀，留意第一下聲音是否相同。', meaning: '👂 先聽第一個聲音', success: '「米」和「馬」的第一個聲音一樣。' },
+        { listen: '書', prompt: '聽「書」，找第一個聲音一樣的字。', target: '水', choices: ['水', '馬', '花'], hint: '先聽參考字，再逐張字卡比較開頭聲音；不必比較意思。', meaning: '👂 先聽第一個聲音', success: '「書」和「水」的第一個聲音一樣。' },
+        { listen: '東', prompt: '聽「東」，找第一個聲音一樣的字。', target: '多', choices: ['多', '花', '書'], hint: '慢讀每個選項的第一下，找與參考字開頭相近的一張。', meaning: '👂 先聽第一個聲音', success: '「東」和「多」的第一個聲音一樣。' },
+        { listen: '風', prompt: '聽「風」，找第一個聲音一樣的字。', target: '飛', choices: ['飛', '馬', '書'], hint: '可重聽參考字兩次，再用耳朵比較三張字卡的開頭。', meaning: '👂 先聽第一個聲音', success: '「風」和「飛」的第一個聲音一樣。' },
+        { listen: '手', prompt: '聽「手」，找第一個聲音一樣的字。', target: '山', choices: ['山', '花', '馬'], hint: '先遮住字義，專心聽開頭聲音；需要時按朗讀再試。', meaning: '👂 先聽第一個聲音', success: '「手」和「山」的第一個聲音一樣。' },
+        { listen: '口', prompt: '聽「口」，找第一個聲音一樣的字。', target: '海', choices: ['海', '花', '書'], hint: '逐個選項慢讀，找第一下聲音與參考字相同的一張。', meaning: '👂 先聽第一個聲音', success: '「口」和「海」的第一個聲音一樣。' }
       ]
     },
     stroke: {
