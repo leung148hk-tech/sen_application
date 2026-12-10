@@ -15,6 +15,7 @@ for (const stage of ['lower', 'upper', 'junior', 'senior']) {
   assert.equal(audit[stage].count, 10, `${stage} 應有 10 項附件整合任務`);
   assert.equal(audit[stage].minRounds, 8, `${stage} 每項任務至少應有 8 題`);
   assert.equal(audit[stage].underEight.length, 0, `${stage} 不應有少於 8 題的任務`);
+  assert.equal(audit[stage].malformed.length, 0, `${stage} 題庫不應有欄位錯誤、選項錯誤或答案洩漏`);
   const ids = lab.activityCards(stage).map((item) => item.giftedAttachmentActivity);
   assert.equal(new Set(ids).size, ids.length, `${stage} 任務識別碼不可重覆`);
 }
