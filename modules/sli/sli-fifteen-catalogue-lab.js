@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const rotate = (items, index) => items.slice(index % items.length).concat(items.slice(0, index % items.length));
-  const make = (id, icon, title, focus, prompt, answers, others, hint) => ({ id, icon, title, focus, prompt, rounds: answers.map((answer, index) => ({ scene: `${icon} 線索卡 ${index + 1}`, prompt, answer, choices: rotate([answer, ...rotate(others, index).slice(0, 2)], index % 3), hint: `${hint}；可先選「${answer}」。` })) });
+  const make = (id, icon, title, focus, prompt, answers, others, hint) => ({ id, icon, title, focus, prompt, rounds: answers.map((answer, index) => ({ scene: [`${icon} 線索卡 ${index + 1}：先看${focus}的圖示或短句。`, `${icon} 觀察窗 ${index + 1}：把注意力放在${focus}的一個小步。`, `${icon} 任務桌 ${index + 1}：可先指一指與${focus}有關的線索。`][index % 3], prompt, answer, choices: rotate([answer, ...rotate(others, index).slice(0, 2)], index % 3), hint: `${hint}；可以先用圖示、手指或朗讀找一個線索，再作選擇。` })) });
   const lower = [
     make('semantic-web','🕸️','詞彙特徵蛛網','語意特徵','看圖像與特徵，找最符合的詞彙線索。',['紅色','水果','圓形','甜的','可以吃','有皮','有籽','放在果盤'],['跳過線索','隨便選','只看一個字'],'可分別看顏色、類別、外形和用途'),
     make('classifier','🔢','量詞對對碰','量詞運用','看名詞圖片，選合適的量詞。',['一張紙','一本書','一隻貓','一條魚','一把雨傘','一杯水','一輛巴士','一朵花'],['一個全部','不用量詞','亂配'],'先看物件是平面、動物、容器或交通工具'),
