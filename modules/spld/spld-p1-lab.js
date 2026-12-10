@@ -513,6 +513,7 @@
     if (active === activities.semantic) return '先想一想這個詞語的用途或特徵，再比較三個分類小島。';
     if (active === activities.numberline) return '先指出起點，按題目的方向逐格數，再試一次。';
     if (active === activities.sentenceTrain) return '先找人物，再找動作，最後核對地點或物品的位置。';
+    if (active === activities.spotting) return '先再讀句子意思，再比較字形的關鍵位置，例如上下筆畫或部件。';
     return '先看看意思提示和字的左邊部件，再試一次。';
   }
 
