@@ -11,7 +11,7 @@
       prompt: `${description}。先找畫面線索，再選這一步的做法。`,
       answer,
       choices: rotate([answer, ...distractors.filter((choice) => choice !== answer).slice(0, 3)], index),
-      hint: `${hintPrefix}；這一題可選「${answer}」。`
+      hint: `${hintPrefix}；先對照圖像、動作或位置線索，再比較選項。`
     }))
   });
   const makeSituations = (id, icon, title, focus, description, rounds) => ({ id, icon, title, focus, description, interaction: id === 'shapeHouse' ? 'shape-match' : id === 'oneStep' ? 'one-step' : id === 'tidyBelongings' ? 'tidy-match' : id === 'dailyCategory' ? 'category-match' : (id === 'emotionFace' || id === 'emotionCards') ? 'emotion-match' : id === 'recycle' ? 'recycle-match' : (id === 'socialDistance' || id === 'personalSpace') ? 'social-match' : id === 'emotionWeather' ? 'weather-match' : id === 'stress' ? 'stress-match' : id === 'rights' ? 'rights-match' : id === 'team' ? 'team-match' : id === 'firstAid' ? 'firstaid-match' : id === 'navigation' ? 'navigation-match' : id === 'savings' ? 'savings-match' : id === 'goals' ? 'goals-match' : id === 'twoStep' ? 'two-step' : id === 'schedule' ? 'schedule-match' : id === 'community' ? 'community-match' : id === 'focusFind' ? 'focus-match' : id === 'transport' ? 'transport-match' : id === 'budget' ? 'budget-match' : id === 'greeting' ? 'social-match' : id === 'restaurant' ? 'restaurant-match' : id === 'healthyPlate' ? 'plate-match' : id === 'coins' ? 'coin-match' : id === 'emergencyCall' ? 'emergency-match' : 'situation', rounds });

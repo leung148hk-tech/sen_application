@@ -3,7 +3,7 @@
   'use strict';
   const rotate = (items, index) => items.slice(index % items.length).concat(items.slice(0, index % items.length));
   const sceneFrames = ['桌面上有幾張提示卡。', '畫面出現一個新提示。', '任務進行到一個轉位。', '旁邊有一個容易分心的線索。', '現在要由一小步開始。', '有兩個方向可以比較。', '完成後可以停一停核對。', '準備轉到下一個小格。'];
-  const make = (id, icon, title, focus, description, answers, others, hintLead = '先看眼前的一小步') => ({ id, icon, title, focus, description, rounds: answers.map((answer, index) => ({ scene: `${icon} ${title}：${sceneFrames[index % sceneFrames.length]}`, prompt: `${description}。先看清線索，再選下一個可行小步。`, answer, choices: rotate([answer, ...rotate(others, index).slice(0, 2)], index % 3), hint: `${hintLead}；可以選「${answer}」。` })) });
+  const make = (id, icon, title, focus, description, answers, others, hintLead = '先看眼前的一小步') => ({ id, icon, title, focus, description, rounds: answers.map((answer, index) => ({ scene: `${icon} ${title}：${sceneFrames[index % sceneFrames.length]}`, prompt: `${description}。先看清線索，再選下一個可行小步。`, answer, choices: rotate([answer, ...rotate(others, index).slice(0, 2)], index % 3), hint: `${hintLead}；逐張比較情境線索，選一個可以立即試的小步。` })) });
   const makeSituations = (id, icon, title, focus, description, rounds) => ({ id, icon, title, focus, description, rounds });
   const lower = [
     makeSituations('stopLight','🚦','紅綠燈小煞車','反應抑制','看安全訊號、校園提示和身體感覺，練習先停看再決定下一小步。',[

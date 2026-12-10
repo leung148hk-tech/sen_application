@@ -91,7 +91,7 @@
         { sentence: '小朋友在＿＿邊看見很多水。', target: '河', choices: ['河', '何', '可'], hint: '有很多水流過的地方是河；選有三點水的「河」。', meaning: '🌊 有水流過的地方' },
         { sentence: '花園裡有一朵紅色的＿＿。', target: '花', choices: ['花', '化', '華'], hint: '植物會開出花朵；選有草字頭的「花」。', meaning: '🌼 植物開出的花朵' },
         { sentence: '音樂一開始，大家一起＿＿手。', target: '拍', choices: ['拍', '怕', '伯'], hint: '拍手要用手；選有提手旁的「拍」。', meaning: '👏 用手發出聲音' },
-        { sentence: '下雨時，記得帶＿＿出門。', target: '傘', choices: ['傘', '散', '山'], hint: '可以擋雨的是雨傘；選「傘」。', meaning: '☂️ 下雨時的用品' }
+        { sentence: '下雨時，記得帶＿＿出門。', target: '傘', choices: ['傘', '散', '山'], hint: '先看下雨時的用途，再比較三個字的部件和字形。', meaning: '☂️ 下雨時的用品' }
       ]
     },
     rhyme: {
@@ -125,14 +125,14 @@
     triple: {
       icon: '🖼️', title: '圖文音三連配對', description: '看圖、聽語音，再選正確的正體字詞。', focus: '形音意多感官連結', accent: 'pink',
       rounds: [
-        { picture: '🍎', pictureLabel: '紅色水果', visualClue: '可以切開來吃，放在水果籃。', audio: '蘋果', prompt: '先看圖，再按「聽粵語詞語」；最後選正確字詞。', target: '蘋果', choices: ['蘋果', '平果', '評果'], hint: '圖中是紅色的水果，讀作「蘋果」。', meaning: '🍎 紅色水果 · 蘋果' },
-        { picture: '📚', pictureLabel: '一疊書', visualClue: '可以翻開來閱讀，放在書架。', audio: '圖書', prompt: '先看圖，再按「聽粵語詞語」；最後選正確字詞。', target: '圖書', choices: ['圖書', '途書', '圖輸'], hint: '圖書館裡有很多可以閱讀的「圖書」。', meaning: '📚 閱讀用品 · 圖書' },
-        { picture: '☂️', pictureLabel: '雨傘', visualClue: '下雨時打開，放在門口。', audio: '雨傘', prompt: '先看圖，再按「聽粵語詞語」；最後選正確字詞。', target: '雨傘', choices: ['雨傘', '雨散', '雨山'], hint: '下雨時用來擋雨的是「雨傘」。', meaning: '☂️ 下雨用品 · 雨傘' },
-        { picture: '🐶', pictureLabel: '小狗', visualClue: '有四隻腳，會汪汪叫。', audio: '小狗', prompt: '先看圖，再按「聽粵語詞語」；最後選正確字詞。', target: '小狗', choices: ['小狗', '小句', '小勾'], hint: '圖中有四隻腳、會汪汪叫的小動物是「小狗」。', meaning: '🐶 小動物 · 小狗' },
-        { picture: '☀️', pictureLabel: '太陽', visualClue: '白天在天空發光，帶來光和暖。', audio: '太陽', prompt: '先看圖，再按「聽粵語詞語」；最後選正確字詞。', target: '太陽', choices: ['太陽', '大陽', '太樣'], hint: '白天在天空發光、帶來光和暖的是「太陽」。', meaning: '☀️ 天空景物 · 太陽' },
-        { picture: '🚌', pictureLabel: '巴士', visualClue: '有車輪，可以載人上學或出門。', audio: '巴士', prompt: '先看圖，再按「聽粵語詞語」；最後選正確字詞。', target: '巴士', choices: ['巴士', '把士', '巴示'], hint: '可以載很多人上學或出門的交通工具是「巴士」。', meaning: '🚌 交通工具 · 巴士' },
-        { picture: '🧸', pictureLabel: '玩具熊', visualClue: '可以拿來玩，不是上課用的文具。', audio: '玩具', prompt: '先看圖，再按「聽粵語詞語」；最後選正確字詞。', target: '玩具', choices: ['玩具', '完具', '玩句'], hint: '可以拿來玩、不是上課文具的物品叫「玩具」。', meaning: '🧸 玩樂物品 · 玩具' },
-        { picture: '🥛', pictureLabel: '一杯牛奶', visualClue: '白色飲品，可以倒進杯子飲用。', audio: '牛奶', prompt: '先看圖，再按「聽粵語詞語」；最後選正確字詞。', target: '牛奶', choices: ['牛奶', '午奶', '牛乃'], hint: '白色、可以喝的飲品是「牛奶」。', meaning: '🥛 飲品 · 牛奶' }
+        { picture: '🍎', pictureLabel: '紅色水果', visualClue: '可以切開來吃，放在水果籃。', audio: '蘋果', prompt: '水果圖卡出現了；看顏色、聽粵語，再找字詞。', target: '蘋果', choices: ['蘋果', '平果', '評果'], hint: '先看顏色和用途，再用粵語聲音核對字形。', meaning: '🍎 紅色水果 · 蘋果' },
+        { picture: '📚', pictureLabel: '一疊書', visualClue: '可以翻開來閱讀，放在書架。', audio: '圖書', prompt: '書架上的物品要配字；先想用途，再聽粵語詞語。', target: '圖書', choices: ['圖書', '途書', '圖輸'], hint: '看圖中物品的用途，再留意聽到的聲音。', meaning: '📚 閱讀用品 · 圖書' },
+        { picture: '☂️', pictureLabel: '雨傘', visualClue: '下雨時打開，放在門口。', audio: '雨傘', prompt: '雨天用品要找對字；看用途，再比較聲音和字形。', target: '雨傘', choices: ['雨傘', '雨散', '雨山'], hint: '先看天氣和用品用途，再比較聽到的聲音與字形。', meaning: '☂️ 下雨用品 · 雨傘' },
+        { picture: '🐶', pictureLabel: '小狗', visualClue: '有四隻腳，會汪汪叫。', audio: '小狗', prompt: '聽一聽叫聲，再用圖像和字形找出動物名稱。', target: '小狗', choices: ['小狗', '小句', '小勾'], hint: '先用叫聲和外形確認動物，再用粵語聲音核對字形。', meaning: '🐶 小動物 · 小狗' },
+        { picture: '☀️', pictureLabel: '太陽', visualClue: '白天在天空發光，帶來光和暖。', audio: '太陽', prompt: '天空線索很明顯；看光和暖，再核對粵語字音。', target: '太陽', choices: ['太陽', '大陽', '太樣'], hint: '先看天空中的光和暖，再用粵語聲音比較相近字形。', meaning: '☀️ 天空景物 · 太陽' },
+        { picture: '🚌', pictureLabel: '巴士', visualClue: '有車輪，可以載人上學或出門。', audio: '巴士', prompt: '交通工具圖卡要配字；留意車輪、用途和粵語讀音。', target: '巴士', choices: ['巴士', '把士', '巴示'], hint: '先看車輪和載人用途，再用粵語聲音比較字形。', meaning: '🚌 交通工具 · 巴士' },
+        { picture: '🧸', pictureLabel: '玩具熊', visualClue: '可以拿來玩，不是上課用的文具。', audio: '玩具', prompt: '這件物品是用來做甚麼？想清楚後，再聽聲音選字。', target: '玩具', choices: ['玩具', '完具', '玩句'], hint: '先看物品用途，排除上課文具，再用聲音核對字形。', meaning: '🧸 玩樂物品 · 玩具' },
+        { picture: '🥛', pictureLabel: '一杯牛奶', visualClue: '白色飲品，可以倒進杯子飲用。', audio: '牛奶', prompt: '飲品圖卡要找正字；看顏色和用途，再核對聲音。', target: '牛奶', choices: ['牛奶', '午奶', '牛乃'], hint: '先看飲品顏色和用途，再用粵語聲音比較字形。', meaning: '🥛 飲品 · 牛奶' }
       ]
     },
     radical: {

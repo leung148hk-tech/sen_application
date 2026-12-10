@@ -5,7 +5,7 @@
   const rotate = (items, index) => items.slice(index % items.length).concat(items.slice(0, index % items.length));
   const sceneFrames = ['桌面上有一張新的任務卡。', '畫面出現一個待探索的線索。', '現在可以先圈出一個重點。', '有幾張回應卡可以比較。', '任務進行到一個轉位。', '旁邊有一個需要核對的條件。', '可以先試一個低風險小步。', '完成後可以停一停再檢視。'];
   const promptFrames = ['先看目前線索，再選一張回應卡。', '先找最重要的條件，再作選擇。', '可以先比較不同方向的後果。', '先選一個願意討論或試行的小步。'];
-  const make = (id, icon, title, focus, description, answers, alternatives, hint) => ({ id, icon, title, focus, description, rounds: answers.map((answer, index) => ({ scene: `${icon} ${title}：${sceneFrames[index % sceneFrames.length]}`, prompt: `${description}。${promptFrames[index % promptFrames.length]}`, answer, choices: rotate([answer, ...rotate(alternatives, index).slice(0, 2)], index % 3), hint: `${hint}；可以先選「${answer}」。` })) });
+  const make = (id, icon, title, focus, description, answers, alternatives, hint) => ({ id, icon, title, focus, description, rounds: answers.map((answer, index) => ({ scene: `${icon} ${title}：${sceneFrames[index % sceneFrames.length]}`, prompt: `${description}。${promptFrames[index % promptFrames.length]}`, answer, choices: rotate([answer, ...rotate(alternatives, index).slice(0, 2)], index % 3), hint: `${hint}；比較每張回應卡與情境，再選一個可討論或試行的小步。` })) });
   const L = (id, icon, title, focus, description, answers, hint) => make(id, icon, title, focus, description, answers, ['不需要看條件', '只選最快的做法', '沒有其他可能'], hint);
   const activities = {
     lower: [
