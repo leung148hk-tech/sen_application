@@ -48,19 +48,27 @@ async function startActivity(client, stage, id) {
   const initial = await evaluate(client, `(() => { const dialog=document.querySelector('.cross2e-dialog'); const status=dialog?.querySelector('[data-role="status"]'); const progress=dialog?.querySelector('[role="progressbar"]'); return {dialog:Boolean(dialog),status:{role:status?.getAttribute('role')||'',live:status?.getAttribute('aria-live')||'',atomic:status?.getAttribute('aria-atomic')||''},progress:{role:progress?.getAttribute('role')||'',min:progress?.getAttribute('aria-valuemin')||'',max:progress?.getAttribute('aria-valuemax')||''},pause:Boolean(dialog?.querySelector('[data-action="pause"]')),teacher:Boolean(dialog?.querySelector('[data-action="teacher"]')),leave:Boolean(dialog?.querySelector('[data-action="close"]'))}; })()`);
   return { stage, id, ready, initial };
 }
-async function clickAnswer(client, selector, answer) { await evaluate(client, `(() => [...document.querySelectorAll(${JSON.stringify(selector)})].find((node)=>node.dataset.answer===${JSON.stringify(answer)})?.click())()`); await sleep(30); }
-async function completeQuiet(client) { for (const answer of ['加入藍色一滴', '🔺', '5 格水']) await clickAnswer(client, '[data-answer]', answer); }
-async function completeLink(client, answers) { for (const answer of answers) { await evaluate(client, `document.querySelector('[data-term]')?.click()`); await sleep(20); await evaluate(client, `(() => [...document.querySelectorAll('[data-zone]')].find((node)=>node.dataset.zone===${JSON.stringify(answer)})?.click())()`); await sleep(30); } }
-async function completeCase(client) { for (const answer of ['先協助安全存檔，再約定交回時間和補回展示安排。', '先保留原稿，再用短時間一起選出必留資料與修改方法。', '一起標示安靜區與可討論位置，並約定小聲討論的時間。']) { await evaluate(client, `(() => [...document.querySelectorAll('[data-case-choice]')].find((node)=>node.dataset.caseChoice===${JSON.stringify(answer)})?.click())()`); await sleep(30); } }
-async function completeWorkbench(client) { for (let round = 0; round < 3; round += 1) for (const type of ['事實卡', '可能想法卡', '支持選項卡']) { await evaluate(client, `(() => { document.querySelector(${JSON.stringify(`[data-work-card="${type}"]`)})?.click(); document.querySelector(${JSON.stringify(`[data-work-zone="${type}"]`)})?.click(); })()`); await sleep(30); } }
-async function completeDecoder(client) { for (let round = 0; round < 3; round += 1) { await evaluate(client, `(() => [...document.querySelectorAll('[data-decoder-choice]')].find((node)=>node.textContent.includes('確認')||node.textContent.includes('謝謝'))?.click())()`); await sleep(30); } }
-async function completeStory(client) { for (let round = 0; round < 3; round += 1) { await evaluate(client, `document.querySelector('[data-story-card]')?.click(); document.querySelector('[data-action="finish-story"]')?.click()`); await sleep(30); } }
-async function completeCommunity(client) { for (let round = 0; round < 3; round += 1) { await evaluate(client, `document.querySelector('[data-community-plan]')?.click()`); await sleep(20); await evaluate(client, `document.querySelector('[data-community-question]')?.click()`); await sleep(20); await evaluate(client, `document.querySelector('[data-action="finish-community"]')?.click()`); await sleep(30); } }
+async function completeByTrying(client, selector) {
+  for (let round = 0; round < 8; round += 1) {
+    for (let option = 0; option < 3; option += 1) {
+      await evaluate(client, `document.querySelectorAll(${JSON.stringify(selector)})[${option}]?.click()`);
+      await sleep(30);
+      if (await evaluate(client, 'Boolean(document.querySelector(\'.cross2e-finish\'))')) return;
+    }
+  }
+}
+async function completeQuiet(client) { await completeByTrying(client, '[data-answer]'); }
+async function completeLink(client) { for (let round = 0; round < 8; round += 1) { await evaluate(client, "document.querySelector('[data-term]')?.click()"); await sleep(15); await completeByTrying(client, '[data-zone]'); if (await evaluate(client, 'Boolean(document.querySelector(\'.cross2e-finish\'))')) return; } }
+async function completeCase(client) { await completeByTrying(client, '[data-case-choice]'); }
+async function completeWorkbench(client) { for (let round = 0; round < 8; round += 1) { for (const type of ['事實卡', '可能想法卡', '支持選項卡']) { await evaluate(client, `(() => { document.querySelector(${JSON.stringify(`[data-work-card="${type}"]`)})?.click(); document.querySelector(${JSON.stringify(`[data-work-zone="${type}"]`)})?.click(); })()`); await sleep(30); } if (await evaluate(client, 'Boolean(document.querySelector(\'.cross2e-finish\'))')) return; } }
+async function completeDecoder(client) { await completeByTrying(client, '[data-decoder-choice]'); }
+async function completeStory(client) { for (let round = 0; round < 8; round += 1) { await evaluate(client, "document.querySelector('[data-story-card]')?.click(); document.querySelector('[data-action=\"finish-story\"]')?.click()"); await sleep(30); if (await evaluate(client, 'Boolean(document.querySelector(\'.cross2e-finish\'))')) return; } }
+async function completeCommunity(client) { for (let round = 0; round < 8; round += 1) { await evaluate(client, "document.querySelector('[data-community-plan]')?.click()"); await sleep(20); await evaluate(client, "document.querySelector('[data-community-question]')?.click()"); await sleep(20); await evaluate(client, "document.querySelector('[data-action=\"finish-community\"]')?.click()"); await sleep(30); if (await evaluate(client, 'Boolean(document.querySelector(\'.cross2e-finish\'))')) return; } }
 async function interact(client, id) {
   if (id === 'quiet-lab') await completeQuiet(client);
-  if (id === 'concept-blocks') await completeLink(client, ['水變成水氣', '物件向地面靠近', '暖空氣上升、冷空氣下降']);
+  if (id === 'concept-blocks') await completeLink(client);
   if (id === 'case-workshop') await completeCase(client);
-  if (id === 'memory-map') await completeLink(client, ['太陽、雲與雨滴', '駱駝、地圖與貨物', '植物、昆蟲與雀鳥']);
+  if (id === 'memory-map') await completeLink(client);
   if (id === 'thought-workbench') await completeWorkbench(client);
   if (id === 'social-decoder') await completeDecoder(client);
   if (id === 'story-editor') await completeStory(client);

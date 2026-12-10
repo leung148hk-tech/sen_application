@@ -534,7 +534,7 @@
                 : activeKey === 'story-editor'
                   ? '你從虛構角色的作品、學習過程與支持選項中整理故事卡。教師可問：「這個故事還可以怎樣修訂？」'
                   : '你在虛構社區中選擇了可試行方案與下一個要問的問題。教師可問：「還想知道哪一位使用者的觀點？」';
-    shell.innerHTML = dialog(`${top()}<main class="cross2e-finish"><p class="cross2e-kicker">本節回顧 · 不作能力評分</p><h2 class="cross2e-title" id="cross2eTitle">完成這次課堂練習</h2><strong>你完成了三個短回合。</strong><article class="cross2e-finish-card">${reflection}</article><div class="cross2e-actions"><button class="cross2e-secondary" type="button" data-action="restart">再做一次</button><button class="cross2e-primary" type="button" data-action="close">回到直接選關</button></div></main>`);
+    shell.innerHTML = dialog(`${top()}<main class="cross2e-finish"><p class="cross2e-kicker">本節回顧 · 不作能力評分</p><h2 class="cross2e-title" id="cross2eTitle">完成這次課堂練習</h2><strong>你完成了八個短回合。</strong><article class="cross2e-finish-card">${reflection}</article><div class="cross2e-actions"><button class="cross2e-secondary" type="button" data-action="restart">再做一次</button><button class="cross2e-primary" type="button" data-action="close">回到直接選關</button></div></main>`);
     bindShell();
     onComplete?.({ label: activity.title, correct: state.correct, incorrect: state.incorrect, total: rounds().length, stage: activeStage, nonDiagnostic: true });
     $('[data-action="close"]', shell).focus();
