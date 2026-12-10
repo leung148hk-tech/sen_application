@@ -1,9 +1,11 @@
 import { spawn } from 'node:child_process';
 import { writeFile } from 'node:fs/promises';
+import { pathToFileURL, fileURLToPath } from 'node:url';
 
 const port = 9468;
-const reportPath = '/home/ubuntu/sen_application/SYSTEM_INTERACTION_SCORE_RAW_20260824.json';
-const baseUrl = 'file:///home/ubuntu/sen_application/index.html?systemInteractionAudit=20260824';
+const repoRoot = fileURLToPath(new URL('../', import.meta.url));
+const reportPath = `${repoRoot}SYSTEM_INTERACTION_SCORE_RAW_20260824.json`;
+const baseUrl = `${pathToFileURL(`${repoRoot}index.html`).href}?systemInteractionAudit=20260824`;
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const chrome = spawn('chromium', [
   '--headless', '--no-sandbox', '--disable-gpu', '--allow-file-access-from-files',

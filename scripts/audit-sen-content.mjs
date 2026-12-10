@@ -1,9 +1,11 @@
 import { spawn } from 'node:child_process';
 import { writeFile } from 'node:fs/promises';
+import { pathToFileURL, fileURLToPath } from 'node:url';
 
 const port = 9334;
-const outputPath = '/home/ubuntu/sen_application/sen-content-audit.json';
-const pageUrl = 'file:///home/ubuntu/sen_application/index.html?senAudit=content';
+const repoRoot = fileURLToPath(new URL('../', import.meta.url));
+const outputPath = `${repoRoot}sen-content-audit.json`;
+const pageUrl = `${pathToFileURL(`${repoRoot}index.html`).href}?senAudit=content`;
 const chrome = spawn('chromium', ['--headless', '--no-sandbox', '--disable-gpu', `--remote-debugging-port=${port}`, '--user-data-dir=/tmp/sen-content-audit-cdp', '--window-size=1280,720', 'about:blank'], { stdio: 'ignore' });
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
